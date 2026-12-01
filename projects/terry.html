@@ -444,6 +444,23 @@
     height: auto;
   }
 
+  .terry-pdf-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 20px;
+    border: 1px solid currentColor;
+    color: var(--terry-beige);
+    font: 400 14px/1.5 'Montserrat', sans-serif;
+    text-decoration: none;
+  }
+
+  .terry-pdf-link:hover,
+  .terry-pdf-link:focus-visible {
+    background: var(--terry-beige);
+    color: #171717;
+  }
+
   .terry-logo-variants {
     display: block;
     width: min(92%, 760px);
@@ -677,6 +694,9 @@
     </div>
     <img class="terry-receipt-render" src="../assets/projects/terry/receipt-render-17.webp" alt="Два чека кофейни «Терри»" width="1080" height="1080" />
   </section>
+  <a class="terry-pdf-link" href="../assets/projects/terry/terry-case.pdf" download="terry-case.pdf">
+    <span class="lang-ru" lang="ru">Скачать PDF</span><span class="lang-en" lang="en">Download PDF</span>
+  </a>
 </div>
 </div>
 <script src="../assets/projects/terry/dog-animation.js"></script>
