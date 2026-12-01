@@ -326,19 +326,17 @@
   // роликом (буквы, линии), остаётся видно. Само видео остаётся на месте
   // невидимым — его так же запускает и останавливает прокрутка.
   function screenVideo(v) {
-    const host = v.closest('.tz-el');
+    const host = v.closest('[data-screen-video], .tz-el');
     const isScreen = el => el && getComputedStyle(el).mixBlendMode === 'screen';
     if (!isScreen(v) && !isScreen(host)) return null;
     const box = v.parentElement;
     if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
     const c = document.createElement('canvas');
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return null;
     c.setAttribute('aria-hidden', 'true');
     c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none';
-    box.appendChild(c);
-    v.style.opacity = '0';
-    v.style.mixBlendMode = 'normal';
-    if (host) host.style.mixBlendMode = 'normal';
-    const ctx = c.getContext('2d', { willReadFrequently: true });
+    const blackLevel = host?.hasAttribute('data-screen-video') ? 3 : 0;
     const fit = getComputedStyle(v).objectFit;
     const MAX = 720; // попиксельная обработка: холст не больше этого по стороне
     let raf = 0, dead = false;
@@ -352,21 +350,35 @@
       const dw = v.videoWidth * k, dh = v.videoHeight * k;
       ctx.clearRect(0, 0, cw, ch);
       ctx.drawImage(v, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
-      const img = ctx.getImageData(0, 0, cw, ch), d = img.data;
+      let img;
+      try {
+        img = ctx.getImageData(0, 0, cw, ch);
+      } catch (error) {
+        if (error.name !== 'SecurityError') throw error;
+        dead = true;
+        return;
+      }
+      const d = img.data;
       for (let i = 0; i < d.length; i += 4) {
         const r = d[i], g = d[i + 1], b = d[i + 2];
         const m = r > g ? (r > b ? r : b) : (g > b ? g : b);
-        if (m === 0) { d[i + 3] = 0; continue; }
+        if (m <= blackLevel) { d[i + 3] = 0; continue; }
         const f = 255 / m;
         d[i] = r * f; d[i + 1] = g * f; d[i + 2] = b * f; d[i + 3] = m;
       }
       ctx.putImageData(img, 0, 0);
+      if (!c.isConnected) {
+        box.appendChild(c);
+        v.style.opacity = '0';
+        v.style.mixBlendMode = 'normal';
+        if (host) host.style.mixBlendMode = 'normal';
+      }
     }
     function loop() {
       raf = 0;
       if (dead || !v.isConnected) return;
       draw();
-      if (!v.paused && !v.ended) raf = requestAnimationFrame(loop);
+      if (!dead && !v.paused && !v.ended) raf = requestAnimationFrame(loop);
     }
     const kick = () => { if (!raf && !dead) raf = requestAnimationFrame(loop); };
     ['play', 'playing', 'loadeddata', 'seeked'].forEach(t => v.addEventListener(t, kick));
@@ -409,6 +421,11 @@
 
   window.tzMount = function (root) {
     const off = tzMount(root);
-    return () => { if (off) off(); dropScrollSubs(); };
+    const screenOffs = off ? [] : Array.from(root.querySelectorAll('[data-screen-video] video'), screenVideo);
+    return () => {
+      if (off) off();
+      screenOffs.forEach(stop => stop?.());
+      dropScrollSubs();
+    };
   };
 })();

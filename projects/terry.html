@@ -1,0 +1,796 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400&display=swap');
+
+  body:has(.terry-placeholder),
+  .panel-detail:has(.terry-placeholder) {
+    background-color: #101010;
+    color: #f2f2f2;
+  }
+
+  .terry-container {
+    container: terry / inline-size;
+  }
+
+  .terry-placeholder {
+    --terry-gap: clamp(100px, 15vw, 180px);
+    --terry-annotation-opacity: 0.25;
+    --terry-beige: #e0d9d5;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: var(--terry-gap);
+    padding-block: clamp(48px, 8vw, 96px);
+  }
+
+  .terry-placeholder .terry-reveal {
+    transition: opacity 360ms ease;
+  }
+
+  .terry-placeholder .terry-reveal-out {
+    opacity: 0;
+  }
+
+  .terry-concept {
+    max-width: 36ch;
+    padding-inline: 20px;
+    text-align: center;
+  }
+
+  .terry-concept p,
+  .terry-type p,
+  .terry-english-copy p,
+  .terry-palette-copy p {
+    color: #e0d9d5;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  body > .terry-container .lang-en {
+    display: none;
+  }
+
+  .terry-logo-block {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    width: min(100%, 142px);
+    margin: 0;
+  }
+
+  .terry-logo-label,
+  .terry-palette-label,
+  .terry-dog-label,
+  .terry-shape-elements figcaption {
+    color: #e0d9d5;
+    font: 400 12px/1.55 'Montserrat', sans-serif;
+    opacity: var(--terry-annotation-opacity);
+  }
+
+  .terry-logo {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .terry-type-row {
+    position: relative;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    align-items: center;
+    row-gap: 48px;
+  }
+
+  .terry-type-arrow {
+    position: absolute;
+    bottom: calc(100% + 38px);
+    left: calc(50% - 9px);
+    width: 18px;
+    height: calc(var(--terry-gap) - 76px);
+    color: #e0d9d5;
+    opacity: var(--terry-annotation-opacity);
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .terry-type-arrow-diagonal {
+    display: none;
+  }
+
+  .terry-type {
+    display: grid;
+    gap: 20px;
+    width: min(100%, 340px);
+    padding-inline: 12px;
+    box-sizing: border-box;
+  }
+
+  .terry-type-detail {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .terry-type-detail img {
+    display: block;
+    flex: none;
+    width: clamp(48px, 6vw, 64px);
+    height: auto;
+  }
+
+  .terry-logo-comparison {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    width: min(100%, 250px);
+    margin: 0;
+    color: #e0d9d5;
+  }
+
+  .terry-logo-comparison img {
+    display: block;
+    width: 100%;
+    height: auto;
+    opacity: 0.5;
+  }
+
+  .terry-logo-comparison svg {
+    display: block;
+    opacity: var(--terry-annotation-opacity);
+  }
+
+  .terry-logo-english {
+    width: min(100%, 129px);
+  }
+
+  .terry-english-block {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    width: 100%;
+  }
+
+  .terry-english-copy {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    width: min(100%, 260px);
+    padding-inline: 12px;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  .terry-type-arrow-right {
+    bottom: calc(100% + 12px);
+    height: 24px;
+  }
+
+  @container terry (min-width: 860px) {
+    .terry-type-row {
+      grid-template-columns: minmax(0, 1fr) 408px minmax(0, 1fr);
+    }
+
+    .terry-english-copy {
+      grid-column: 3;
+    }
+
+    .terry-english-block {
+      display: contents;
+    }
+
+    .terry-type-arrow {
+      left: calc(17% + 38px);
+      width: calc(33% - 102px);
+    }
+
+    .terry-type-arrow-diagonal {
+      display: inline;
+    }
+
+    .terry-type-arrow-right {
+      bottom: calc(100% + 38px);
+      height: calc(var(--terry-gap) - 76px);
+      left: auto;
+      right: calc(17% + 38px);
+      transform: scaleX(-1);
+    }
+
+    .terry-type-arrow-vertical {
+      display: none;
+    }
+
+  }
+
+  .terry-video {
+    width: min(100%, 360px);
+    mix-blend-mode: screen;
+  }
+
+  .terry-video video {
+    display: block;
+    width: 100%;
+    height: auto;
+    /* The MP4 decodes its black border up to two RGB levels above zero. */
+    filter: contrast(1.02);
+  }
+
+  .terry-pin {
+    width: min(100%, 384px);
+  }
+
+  .terry-cup {
+    width: min(100%, 468px);
+  }
+
+  .terry-follow-up-video {
+    width: min(70%, 327.6px);
+  }
+
+  .terry-pins {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: clamp(36px, 5vw, 64px);
+    width: min(100%, 832px);
+  }
+
+  @container terry (min-width: 860px) {
+    .terry-pins {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(54px, 7.5vw, 96px);
+      width: min(100%, 864px);
+    }
+  }
+
+  .terry-cup-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: clamp(36px, 5vw, 64px);
+    width: 100%;
+    margin-block-start: calc(var(--terry-gap) / -2);
+  }
+
+  .terry-palette {
+    display: grid;
+    gap: 12px;
+    width: min(400px, 90%);
+    margin: 0;
+    text-align: center;
+  }
+
+  .terry-palette-swatches {
+    display: grid;
+    justify-items: center;
+    aspect-ratio: 27.2;
+  }
+
+  .terry-palette-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .terry-palette-strip {
+      width: var(--terry-palette-width, 100%);
+    }
+  }
+
+  .terry-palette-copy {
+    max-width: 36ch;
+    margin-inline: auto;
+  }
+
+  .terry-palette-black {
+    background: #171717;
+    box-shadow: inset 0 0 0 1px #e0d9d5;
+  }
+
+  .terry-palette-white {
+    background: var(--terry-beige);
+  }
+
+  .terry-palette-terracotta {
+    background: #e35336;
+  }
+
+  .terry-beige-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    place-items: center;
+    gap: clamp(24px, 4vw, 56px);
+    width: 100%;
+    min-height: clamp(240px, 42vw, 520px);
+    padding-block: clamp(32px, 5vw, 64px) clamp(64px, 10vw, 128px);
+    box-sizing: border-box;
+    background: var(--terry-beige);
+  }
+
+  .terry-dog-animation {
+    width: min(31.5%, 161px);
+    aspect-ratio: 1;
+  }
+
+  .terry-dog-block {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+  }
+
+  .terry-dog-caption {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    color: #171717;
+    text-align: center;
+    transform: translateY(20px);
+  }
+
+  .terry-dog-idea {
+    margin: 0;
+    font: 400 14px/1.55 'Montserrat', sans-serif;
+  }
+
+  .terry-next-idea {
+    display: grid;
+    justify-items: center;
+    gap: 24px;
+    width: 100%;
+    color: var(--terry-beige);
+    text-align: center;
+  }
+
+  .terry-next-idea:last-child {
+    margin-block-end: 65svh;
+  }
+
+  .terry-next-idea .terry-dog-animation {
+    background: transparent;
+    width: min(63%, 322px);
+  }
+
+  .terry-next-idea .terry-fire-dog {
+    width: min(50.4%, 257.6px);
+  }
+
+  .terry-fire-marks {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    gap: clamp(96px, 15vw, 192px);
+    width: min(92%, 760px);
+    margin-block-start: 48px;
+  }
+
+  .terry-fire-marks img {
+    display: block;
+    width: min(100%, var(--terry-mark-width));
+    height: auto;
+  }
+
+  .terry-big-fire-dog {
+    display: block;
+    width: min(93.6%, 384px);
+    height: auto;
+    margin-block-start: 120px;
+  }
+
+  .terry-big-fire-dog + .terry-cup {
+    margin-block-start: 72px;
+  }
+
+  @container terry (min-width: 860px) {
+    .terry-fire-marks {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.65fr);
+      align-items: end;
+      gap: clamp(32px, 5vw, 64px);
+    }
+  }
+
+  .terry-angry-sign {
+    display: block;
+    width: min(31.5%, 133px);
+    height: auto;
+  }
+
+  .terry-long-logo {
+    display: block;
+    width: min(78%, 280px);
+    height: auto;
+    margin-block-start: 120px;
+  }
+
+  .terry-idea-mockups {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    gap: 144px;
+    width: min(100%, 1080px);
+    margin-block-start: 48px;
+  }
+
+  @container terry (min-width: 860px) {
+    .terry-idea-mockups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .terry-box-render {
+    display: block;
+    width: min(100%, 468px);
+    height: auto;
+    mix-blend-mode: screen;
+  }
+
+  .terry-receipt-render {
+    display: block;
+    width: min(100%, 468px);
+    height: auto;
+  }
+
+  .terry-logo-variants {
+    display: block;
+    width: min(92%, 760px);
+    height: auto;
+  }
+
+  .terry-dog-label {
+    color: inherit;
+  }
+
+  .terry-shape-elements {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(72px, 12vw, 144px) clamp(48px, 8vw, 96px);
+    width: min(92%, 890px);
+  }
+
+  .terry-shape-elements figure {
+    display: grid;
+    grid-template-rows: 67px auto;
+    justify-items: center;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    margin: 0;
+    text-align: center;
+  }
+
+  .terry-shape-elements figcaption {
+    align-self: start;
+    color: #171717;
+    opacity: 1;
+  }
+
+  .terry-shape-elements .terry-ellipse-label {
+    font-size: clamp(9px, 3cqw, 12px);
+    white-space: nowrap;
+  }
+
+  .terry-shape-elements img {
+    display: block;
+    width: min(100%, 115px);
+    height: auto;
+  }
+
+  .terry-shape-elements .terry-shape-dog {
+    width: min(100%, 64px);
+  }
+
+  @container terry (width < 860px) {
+    .terry-placeholder {
+      --terry-mobile-gap: calc(2 * var(--terry-gap));
+      row-gap: var(--terry-mobile-gap);
+    }
+
+    .terry-type-row {
+      row-gap: var(--terry-mobile-gap);
+    }
+
+    .terry-type-row > .terry-type-arrow {
+      bottom: calc(100% + 38px + var(--terry-gap) / 2);
+    }
+
+    .terry-type-arrow-right {
+      bottom: calc(100% + var(--terry-mobile-gap) / 2 - 12px);
+    }
+
+    .terry-cup-section {
+      row-gap: var(--terry-mobile-gap);
+      margin-block-start: 0;
+    }
+
+    .terry-beige-panel {
+      row-gap: clamp(48px, 8vw, 112px);
+    }
+
+    .terry-dog-animation {
+      width: min(37.8%, 193.2px);
+    }
+
+    .terry-next-idea .terry-dog-animation {
+      width: min(75.6%, 386.4px);
+    }
+
+    .terry-next-idea .terry-fire-dog {
+      width: min(60.48%, 309.12px);
+    }
+
+    .terry-shape-elements img {
+      width: min(80%, 92px);
+    }
+
+    .terry-shape-elements .terry-shape-dog {
+      width: min(80%, 51.2px);
+    }
+  }
+</style>
+<div class="terry-container">
+<div class="terry-placeholder">
+  <div class="terry-concept">
+    <p class="lang-ru" lang="ru">Визуальная концепция для&nbsp;кофейни и&nbsp;магазина кофе и&nbsp;чая «Терри».</p>
+    <p class="lang-en" lang="en">Visual concept for&nbsp;Terry, a&nbsp;café and&nbsp;coffee and&nbsp;tea shop.</p>
+  </div>
+  <figure class="terry-logo-block">
+    <figcaption class="terry-logo-label"><span class="lang-ru" lang="ru">логотип</span><span class="lang-en" lang="en">logo</span></figcaption>
+    <img class="terry-logo" src="../assets/projects/terry/logo_1.svg" alt="Терри" width="284" height="77" />
+  </figure>
+  <div class="terry-type-row">
+    <svg class="terry-type-arrow" aria-hidden="true">
+      <defs>
+        <marker id="terry-type-arrow-tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+          <path d="M1 1 7 4 1 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+      <line class="terry-type-arrow-vertical" x1="50%" y1="0" x2="50%" y2="100%" stroke="currentColor" marker-end="url(#terry-type-arrow-tip)" />
+      <line class="terry-type-arrow-diagonal" x1="100%" y1="0" x2="0" y2="100%" stroke="currentColor" marker-end="url(#terry-type-arrow-tip)" />
+    </svg>
+    <div class="terry-type">
+      <div class="terry-type-detail">
+        <img src="../assets/projects/terry/zasechki.svg" alt="" width="112" height="112" />
+        <p class="lang-ru" lang="ru">В&nbsp;основе логотипа&nbsp;— открытый шрифт Roboto Flex. Добавили засечки и&nbsp;скруглили углы.</p>
+        <p class="lang-en" lang="en">The wordmark is based on&nbsp;Roboto Flex, an&nbsp;open-source typeface, with added serifs and&nbsp;rounded corners.</p>
+      </div>
+      <figure class="terry-logo-comparison">
+        <img src="../assets/projects/terry/terry-roboto.svg" alt="«Терри» в Roboto Flex" width="284" height="77" />
+        <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true">
+          <path d="M1 6h15m-5-4 5 4-5 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <img src="../assets/projects/terry/logo_1.svg" alt="Итоговый логотип «Терри»" width="284" height="77" />
+      </figure>
+    </div>
+    <div class="terry-english-block">
+      <svg class="terry-type-arrow terry-type-arrow-right" aria-hidden="true">
+        <line class="terry-type-arrow-vertical" x1="50%" y1="0" x2="50%" y2="100%" stroke="currentColor" marker-end="url(#terry-type-arrow-tip)" />
+        <line class="terry-type-arrow-diagonal" x1="100%" y1="0" x2="0" y2="100%" stroke="currentColor" marker-end="url(#terry-type-arrow-tip)" />
+      </svg>
+      <div class="terry-english-copy">
+        <img class="terry-logo terry-logo-english" src="../assets/projects/terry/terry_eng.svg" alt="Terry" width="257" height="77" />
+        <p class="lang-ru" lang="ru">В&nbsp;латинской версии сохранили наклон, скруглённые углы и&nbsp;нижние засечки.</p>
+        <p class="lang-en" lang="en">The Latin wordmark carries over the slant, rounded corners and&nbsp;lower serifs.</p>
+      </div>
+    </div>
+  </div>
+  <div class="terry-cup-section">
+    <figure class="terry-palette">
+      <figcaption class="terry-palette-label"><span class="lang-ru" lang="ru">цвет</span><span class="lang-en" lang="en">colour</span></figcaption>
+      <div class="terry-palette-swatches" role="img" aria-label="Чёрный, бежевый и яркий терракотовый / Black, beige and bright terracotta">
+        <div class="terry-palette-strip">
+          <span class="terry-palette-black"></span>
+          <span class="terry-palette-white"></span>
+          <span class="terry-palette-terracotta"></span>
+        </div>
+      </div>
+      <div class="terry-palette-copy">
+        <p class="lang-ru" lang="ru">Тёмный и&nbsp;бежевый&nbsp;— нейтральная основа палитры. Яркий терракотовый&nbsp;— энергичный акцент.</p>
+        <p class="lang-en" lang="en">Dark and&nbsp;beige tones form the neutral base. Bright terracotta adds an&nbsp;energetic accent.</p>
+      </div>
+    </figure>
+    <div class="terry-beige-panel">
+      <figure class="terry-dog-block">
+        <figcaption class="terry-dog-caption">
+          <h2 class="terry-dog-idea"><span class="lang-ru" lang="ru">Идея 1: любопытный пёс</span><span class="lang-en" lang="en">Idea 1: a curious dog</span></h2>
+          <div class="terry-dog-label"><span class="lang-ru" lang="ru">форма + персонаж</span><span class="lang-en" lang="en">shape + character</span></div>
+        </figcaption>
+        <div class="terry-dog-animation" data-terry-animation="terryDogAnimationData" role="img" aria-label="Анимация терьера / Terrier animation"></div>
+      </figure>
+      <div class="terry-shape-elements">
+        <figure>
+          <img src="../assets/projects/terry/logo_terry_2.svg" alt="«Терри» в контурном овале" width="316" height="129" />
+          <figcaption><span class="lang-ru" lang="ru">форма + логотип, вариант&nbsp;1</span><span class="lang-en" lang="en">shape + logo, version&nbsp;1</span></figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/projects/terry/logo_terri_1.svg" alt="«Терри» на тёмном овале" width="312" height="121" />
+          <figcaption><span class="lang-ru" lang="ru">форма + логотип, вариант&nbsp;2</span><span class="lang-en" lang="en">shape + logo, version&nbsp;2</span></figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/projects/terry/elipse.svg" alt="Овал" width="293" height="121" />
+          <figcaption class="terry-ellipse-label"><span class="lang-ru" lang="ru">ключевой элемент / нора /<br />отверстие / чашка / адресник</span><span class="lang-en" lang="en">key element / burrow /<br />opening / cup / dog tag</span></figcaption>
+        </figure>
+        <figure>
+          <img class="terry-shape-dog" src="../assets/projects/terry/dog.svg" alt="Терьер" width="176" height="180" />
+          <figcaption><span class="lang-ru" lang="ru">персонаж / пёс / Терри</span><span class="lang-en" lang="en">character / dog / Terry</span></figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="terry-pins">
+      <div class="terry-video terry-pin" data-screen-video>
+        <video src="../assets/projects/terry/gold-pin.mp4" aria-label="Пин с логотипом «Терри»" width="720" height="720" autoplay loop muted playsinline disablepictureinpicture disableremoteplayback></video>
+      </div>
+      <div class="terry-video terry-pin" data-screen-video>
+        <video src="../assets/projects/terry/dog-pin.mp4" aria-label="Пин с собакой Терри" width="720" height="720" preload="auto" loop muted playsinline disablepictureinpicture disableremoteplayback></video>
+      </div>
+    </div>
+  </div>
+  <div class="terry-video terry-cup" data-screen-video>
+    <video src="../assets/projects/terry/cup-v5.mp4" width="720" height="720" autoplay loop muted playsinline disablepictureinpicture disableremoteplayback></video>
+  </div>
+  <div class="terry-video terry-follow-up-video" data-screen-video>
+    <video src="../assets/projects/terry/animation-v6.mp4" aria-label="Анимация для кейса «Терри»" width="720" height="720" autoplay loop muted playsinline disablepictureinpicture disableremoteplayback></video>
+  </div>
+  <section class="terry-next-idea">
+    <h2 class="terry-dog-idea"><span class="lang-ru" lang="ru">Идея 2: рычащий пёс</span><span class="lang-en" lang="en">Idea 2: a growling dog</span></h2>
+    <div class="terry-dog-animation" data-terry-animation="terryAngryDogAnimationData" role="img" aria-label="Рычащий пёс / Growling dog"></div>
+    <img class="terry-angry-sign" src="../assets/projects/terry/sign_angry_orange.svg" alt="Рычащий Терри на терракотовом овале" width="293" height="151" />
+    <img class="terry-long-logo" src="../assets/projects/terry/terry_long.svg" alt="Длинная версия логотипа «Терри»" width="525" height="118" />
+    <div class="terry-idea-mockups">
+      <div class="terry-video terry-cup" data-screen-video>
+        <video src="../assets/projects/terry/animation-v7.mp4" aria-label="Вращающийся стакан второй идеи «Терри»" width="720" height="720" autoplay loop muted playsinline disablepictureinpicture disableremoteplayback></video>
+      </div>
+      <img class="terry-box-render" src="../assets/projects/terry/box-render-16.webp" alt="Чёрная коробка с оранжевым скотчем «Терри»" width="1080" height="1080" />
+    </div>
+    <img class="terry-box-render" src="../assets/projects/terry/box-render-15.webp" alt="Дополнительный рендер упаковки «Терри»" width="1080" height="1080" />
+    <img class="terry-logo-variants" src="../assets/projects/terry/logos_variants.svg" alt="Варианты логотипа «Терри»" width="1329" height="438" />
+  </section>
+  <section class="terry-next-idea">
+    <h2 class="terry-dog-idea"><span class="lang-ru" lang="ru">Идея 3: Мечтающий пёс, внутри которого огонь</span><span class="lang-en" lang="en">Idea 3: A dreaming dog with a fire within</span></h2>
+    <div class="terry-dog-animation terry-fire-dog" data-terry-animation="terryFireDogAnimationData" role="img" aria-label="Мечтающий пёс / Dreaming dog"></div>
+    <div class="terry-fire-marks">
+      <img src="../assets/projects/terry/firedog_notfire.svg" alt="Мечтающий Терри" width="103" height="94" style="--terry-mark-width: 52px" />
+      <img src="../assets/projects/terry/firedog_circel.svg" alt="Терри в терракотовом круге" width="126" height="126" style="--terry-mark-width: 63px" />
+      <img src="../assets/projects/terry/firedog.svg" alt="Терри в пламени" width="117" height="161" style="--terry-mark-width: 58px" />
+      <img src="../assets/projects/terry/firedog_logo.svg" alt="Логотип «Терри» для третьей идеи" width="374" height="101" style="--terry-mark-width: 187px" />
+    </div>
+    <img class="terry-big-fire-dog" src="../assets/projects/terry/big_firedog.svg" alt="Крупный знак мечтающего Терри" width="569" height="520" />
+    <div class="terry-video terry-cup" data-screen-video>
+      <video src="../assets/projects/terry/animation-v8.mp4" aria-label="Вращающийся стакан третьей идеи «Терри»" width="720" height="720" autoplay loop muted playsinline disablepictureinpicture disableremoteplayback></video>
+    </div>
+    <img class="terry-receipt-render" src="../assets/projects/terry/receipt-render-17.webp" alt="Два чека кофейни «Терри»" width="1080" height="1080" />
+  </section>
+</div>
+</div>
+<script src="../assets/projects/terry/dog-animation.js"></script>
+<script src="../assets/projects/terry/dog-angry-animation.js"></script>
+<script src="../assets/projects/terry/fire-dog-animation.js"></script>
+<script>
+  const terryCase = document.querySelector('.terry-placeholder');
+  {
+    const [logoPin, dogPin] = terryCase?.querySelectorAll('.terry-pins video') ?? [];
+    if (logoPin && dogPin) {
+      const startDogPin = () => {
+        setTimeout(() => {
+          if (dogPin.isConnected) dogPin.play().catch(() => {});
+        }, 650);
+      };
+      if (logoPin.currentTime > 0 && !logoPin.paused) {
+        startDogPin();
+      } else {
+        logoPin.addEventListener('playing', startDogPin, { once: true });
+      }
+    }
+  }
+
+  if (terryCase && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const elements = terryCase.querySelectorAll([
+      '.terry-concept', '.terry-logo-block', '.terry-type-arrow', '.terry-type-detail',
+      '.terry-logo-comparison', '.terry-english-copy', '.terry-palette', '.terry-dog-block',
+      '.terry-shape-elements figure', '.terry-video', '.terry-box-render',
+      '.terry-next-idea > :not(.terry-idea-mockups, .terry-fire-marks)', '.terry-fire-marks img',
+    ].join(', '));
+    const visiblePart = 0.38;
+    const observer = new IntersectionObserver(entries => {
+      if (!terryCase.isConnected) {
+        observer.disconnect();
+        return;
+      }
+      for (const { target, intersectionRatio } of entries) {
+        target.classList.toggle('terry-reveal-out', intersectionRatio < visiblePart);
+      }
+    }, { rootMargin: '-64px 0px -112px', threshold: visiblePart });
+    for (const element of elements) {
+      element.classList.add('terry-reveal', 'terry-reveal-out');
+      observer.observe(element);
+    }
+  }
+
+  {
+    const swatches = terryCase?.querySelector('.terry-palette-swatches');
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+    if (swatches) {
+      const events = new AbortController();
+      let pending = false;
+      const update = () => {
+        pending = false;
+        if (!swatches.isConnected) {
+          events.abort();
+          return;
+        }
+        if (!motion.matches) return;
+        const { top, height } = swatches.getBoundingClientRect();
+        const position = (top + height / 2) / window.innerHeight;
+        const progress = Math.max(0, Math.min(1, (0.82 - position) / 0.36));
+        const eased = progress * progress * (3 - 2 * progress);
+        swatches.style.setProperty('--terry-palette-width', `${20 + 80 * eased}%`);
+      };
+      const schedule = () => {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(update);
+      };
+      window.addEventListener('scroll', schedule, { capture: true, passive: true, signal: events.signal });
+      window.addEventListener('resize', schedule, { signal: events.signal });
+      motion.addEventListener('change', schedule, { signal: events.signal });
+      update();
+    }
+  }
+
+  const playDog = dogContainer => {
+    const data = window[dogContainer.dataset.terryAnimation];
+    if (!dogContainer.isConnected || !window.lottie || !data) return;
+    const dog = window.lottie.loadAnimation({
+      container: dogContainer,
+      renderer: 'svg',
+      loop: false,
+      autoplay: false,
+      animationData: JSON.parse(JSON.stringify(data)),
+    });
+    const hold = 2000;
+    let timer;
+    const wait = next => {
+      timer = setTimeout(() => {
+        if (dogContainer.isConnected) next();
+      }, hold);
+    };
+    const start = () => {
+      dog.goToAndStop(0, true);
+      wait(() => dog.goToAndPlay(0, true));
+    };
+    dog.addEventListener('DOMLoaded', () => {
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) start();
+    });
+    dog.addEventListener('complete', () => {
+      dog.goToAndStop(dog.totalFrames - 1, true);
+      wait(start);
+    });
+    dog.addEventListener('destroy', () => clearTimeout(timer));
+  };
+  const playDogs = () => terryCase?.querySelectorAll('[data-terry-animation]').forEach(playDog);
+  if (window.lottie) {
+    playDogs();
+  } else {
+    const lottieScript = document.createElement('script');
+    lottieScript.src = '../assets/vendor/lottie-5.12.2.min.js';
+    lottieScript.onload = playDogs;
+    document.head.appendChild(lottieScript);
+  }
+
+  if (!window.tzMount && document.querySelector('.terry-placeholder')) {
+    const player = document.createElement('script');
+    player.src = '../assets/tz.js';
+    player.onload = () => window.tzMount(document);
+    document.head.appendChild(player);
+  }
+</script>

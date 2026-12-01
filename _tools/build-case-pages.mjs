@@ -78,6 +78,7 @@ for (const p of projects) {
   h = swap(h, /(<meta name="description" lang="en" content=")[^"]*/, `$1${esc(d.en)}`);
   h = swap(h, /(<meta name="description" lang="ru" content=")[^"]*/, `$1${esc(d.ru)}`);
   h = swap(h, /(<link rel="canonical" href=")[^"]*/, `$1${url}`);
+  if (p.noindex) h = swap(h, /\n<\/head>/, '\n  <meta name="robots" content="noindex" />\n</head>');
   h = swap(h, /(<meta property="og:type" content=")[^"]*/, `$1article`);
   h = swap(h, /(<meta property="og:url" content=")[^"]*/, `$1${url}`);
   h = swap(h, /(<meta property="og:title" content=")[^"]*/, `$1${esc(title)}`);
@@ -116,7 +117,7 @@ for (const p of projects) {
 }
 
 const today = new Date().toISOString().slice(0, 10);
-const urls = ['', 'about.html', 'contact.html', ...projects.map(p => `${p.folder}/`)];
+const urls = ['', 'about.html', 'contact.html', ...projects.filter(p => !p.noindex).map(p => `${p.folder}/`)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls.map(u => `  <url>\n    <loc>${SITE}${u}</loc>\n    <lastmod>${today}</lastmod>\n  </url>\n`).join('') +
