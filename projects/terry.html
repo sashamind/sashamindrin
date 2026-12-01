@@ -18,6 +18,7 @@
     --terry-gap: clamp(100px, 15vw, 180px);
     --terry-annotation-opacity: 0.25;
     --terry-beige: #e0d9d5;
+    --terry-terracotta: #e35336;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
@@ -300,7 +301,11 @@
   }
 
   .terry-palette-terracotta {
-    background: #e35336;
+    background: var(--terry-terracotta);
+  }
+
+  .terry-gradient-strip {
+    background: linear-gradient(to right, var(--terry-beige) 35%, var(--terry-terracotta) 65%);
   }
 
   .terry-beige-panel {
@@ -662,6 +667,15 @@
   <div class="terry-video terry-follow-up-video" data-screen-video>
     <video src="../assets/projects/terry/animation-v6.mp4" aria-label="Анимация для кейса «Терри»" width="720" height="720" autoplay loop muted playsinline disablepictureinpicture disableremoteplayback></video>
   </div>
+  <figure class="terry-palette">
+    <figcaption class="terry-palette-label"><span class="lang-ru" lang="ru">градиенты</span><span class="lang-en" lang="en">gradients</span></figcaption>
+    <div class="terry-palette-swatches" role="img" aria-label="Градиент от светло-бежевого к терракотовому / Light beige to terracotta gradient">
+      <div class="terry-palette-strip terry-gradient-strip"></div>
+    </div>
+  </figure>
+  <div class="terry-video terry-follow-up-video" data-screen-video>
+    <video src="../assets/projects/terry/animation-v10.mp4" aria-label="Вращающаяся вывеска «Терри» с градиентной подсветкой" width="720" height="720" autoplay loop muted playsinline disablepictureinpicture disableremoteplayback></video>
+  </div>
   <section class="terry-next-idea">
     <h2 class="terry-dog-idea"><span class="lang-ru" lang="ru">Идея 2: рычащий пёс</span><span class="lang-en" lang="en">Idea 2: a growling dog</span></h2>
     <div class="terry-dog-animation" data-terry-animation="terryAngryDogAnimationData" role="img" aria-label="Рычащий пёс / Growling dog"></div>
@@ -744,23 +758,25 @@
   }
 
   {
-    const swatches = terryCase?.querySelector('.terry-palette-swatches');
+    const swatchGroups = terryCase?.querySelectorAll('.terry-palette-swatches');
     const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-    if (swatches) {
+    if (swatchGroups?.length) {
       const events = new AbortController();
       let pending = false;
       const update = () => {
         pending = false;
-        if (!swatches.isConnected) {
+        if (!terryCase.isConnected) {
           events.abort();
           return;
         }
         if (!motion.matches) return;
-        const { top, height } = swatches.getBoundingClientRect();
-        const position = (top + height / 2) / window.innerHeight;
-        const progress = Math.max(0, Math.min(1, (0.82 - position) / 0.36));
-        const eased = progress * progress * (3 - 2 * progress);
-        swatches.style.setProperty('--terry-palette-width', `${20 + 80 * eased}%`);
+        for (const swatches of swatchGroups) {
+          const { top, height } = swatches.getBoundingClientRect();
+          const position = (top + height / 2) / window.innerHeight;
+          const progress = Math.max(0, Math.min(1, (0.82 - position) / 0.36));
+          const eased = progress * progress * (3 - 2 * progress);
+          swatches.style.setProperty('--terry-palette-width', `${20 + 80 * eased}%`);
+        }
       };
       const schedule = () => {
         if (pending) return;
