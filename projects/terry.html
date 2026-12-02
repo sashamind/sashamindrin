@@ -385,8 +385,34 @@
     height: auto;
   }
 
-  .terry-fire-marks + .terry-pin {
+  .terry-fire-note + .terry-follow-up-video {
     margin-block-start: 48px;
+  }
+
+  .terry-fire-note {
+    display: grid;
+    justify-items: center;
+    gap: 20px;
+    width: min(92%, 760px);
+    padding-inline: 0;
+  }
+
+  .terry-fire-note-arrow {
+    color: var(--terry-beige);
+    opacity: var(--terry-annotation-opacity);
+  }
+
+  .terry-fire-note .terry-type-detail {
+    width: min(100%, 260px);
+    text-align: left;
+  }
+
+  .terry-fire-serif {
+    flex: none;
+    width: 48px;
+    border: 1px solid rgb(224 217 213 / 40%);
+    border-radius: 50%;
+    color: var(--terry-beige);
   }
 
   .terry-big-fire-dog {
@@ -405,6 +431,14 @@
       grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.65fr);
       align-items: end;
       gap: clamp(32px, 5vw, 64px);
+    }
+
+    .terry-fire-note > * {
+      justify-self: end;
+    }
+
+    .terry-fire-note-arrow {
+      margin-inline-end: calc((100% - 3 * clamp(32px, 5vw, 64px)) * 0.1774 - 6px);
     }
   }
 
@@ -699,6 +733,21 @@
       <img src="../assets/projects/terry/firedog.svg" alt="Терри в пламени" width="117" height="161" style="--terry-mark-width: 58px" />
       <img src="../assets/projects/terry/firedog_logo.svg" alt="Логотип «Терри» для третьей идеи" width="374" height="101" style="--terry-mark-width: 187px" />
     </div>
+    <div class="terry-fire-note terry-type">
+      <svg class="terry-fire-note-arrow" width="12" height="30" viewBox="0 0 12 30" aria-hidden="true">
+        <path d="M6 1v27m-4-7 4 7 4-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <div class="terry-type-detail">
+        <svg class="terry-fire-serif" viewBox="8 42 46 46" width="48" height="48" aria-hidden="true">
+          <polygon fill="currentColor" points="84.86 14.89 87.71 0 2.9 0 0 14.89 32.75 14.89 23.33 69.59 15.76 78.3 21.83 78.3 41.25 78.3 46.66 78.3 42.74 69.59 52.16 14.89" />
+        </svg>
+        <p class="lang-ru" lang="ru">Острые засечки уравновешивают мягкость пса.</p>
+        <p class="lang-en" lang="en">Sharp serifs balance the dog’s softness.</p>
+      </div>
+    </div>
+    <div class="terry-video terry-follow-up-video" data-screen-video>
+      <video src="../assets/projects/terry/animation-v11.mp4" aria-label="Вращающаяся вывеска третьей идеи «Терри»" width="720" height="720" autoplay loop muted playsinline disablepictureinpicture disableremoteplayback></video>
+    </div>
     <div class="terry-video terry-pin" data-screen-video>
       <video src="../assets/projects/terry/fire-dog-pin.mp4" aria-label="Вращающийся пин Fire Dog" width="720" height="720" autoplay loop muted playsinline disablepictureinpicture disableremoteplayback></video>
     </div>
@@ -708,7 +757,7 @@
     </div>
     <img class="terry-receipt-render" src="../assets/projects/terry/receipt-render-17.webp" alt="Два чека кофейни «Терри»" width="1080" height="1080" />
   </section>
-  <a class="terry-pdf-link" href="../assets/projects/terry/terry-case.pdf" download="terry-case.pdf">
+  <a class="terry-pdf-link" href="../assets/projects/terry/terry-case.pdf?v=2" download="terry-case.pdf">
     <span class="lang-ru" lang="ru">Скачать PDF</span><span class="lang-en" lang="en">Download PDF</span>
   </a>
 </div>
@@ -736,7 +785,7 @@
 
   if (terryCase && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const elements = terryCase.querySelectorAll([
-      '.terry-concept', '.terry-logo-block', '.terry-type-arrow', '.terry-type-detail',
+      '.terry-concept', '.terry-logo-block', '.terry-type-arrow', '.terry-type-row .terry-type-detail',
       '.terry-logo-comparison', '.terry-english-copy', '.terry-palette', '.terry-dog-block',
       '.terry-shape-elements figure', '.terry-video', '.terry-box-render',
       '.terry-next-idea > :not(.terry-idea-mockups, .terry-fire-marks)', '.terry-fire-marks img',
