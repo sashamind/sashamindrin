@@ -483,6 +483,33 @@
     height: auto;
   }
 
+  .terry-pack-loop {
+    display: grid;
+    width: min(100%, 561.6px);
+  }
+
+  .terry-pack-loop img {
+    display: block;
+    grid-area: 1 / 1;
+    width: 100%;
+    height: auto;
+  }
+
+  .terry-pack-loop img + img {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .terry-pack-loop img {
+      animation: terry-pack-frame 2s step-end var(--terry-frame-delay, 0s) infinite;
+    }
+
+    @keyframes terry-pack-frame {
+      0% { opacity: 1; }
+      25%, 100% { opacity: 0; }
+    }
+  }
+
   .terry-pdf-link {
     display: inline-flex;
     align-items: center;
@@ -755,9 +782,15 @@
     <div class="terry-video terry-cup" data-screen-video>
       <video src="../assets/projects/terry/animation-v8.mp4" aria-label="Вращающийся стакан третьей идеи «Терри»" width="720" height="720" autoplay loop muted playsinline disablepictureinpicture disableremoteplayback></video>
     </div>
+    <div class="terry-pack-loop" role="img" aria-label="Четыре варианта принта для пакета «Терри» / Four print designs for the Terry paper bag">
+      <img src="../assets/projects/terry/pack-render-18.webp" alt="" width="1080" height="1080" />
+      <img src="../assets/projects/terry/pack-render-19.webp" alt="" width="1080" height="1080" style="--terry-frame-delay: .5s" />
+      <img src="../assets/projects/terry/pack-render-20.webp" alt="" width="1080" height="1080" style="--terry-frame-delay: 1s" />
+      <img src="../assets/projects/terry/pack-render-21.webp" alt="" width="1080" height="1080" style="--terry-frame-delay: 1.5s" />
+    </div>
     <img class="terry-receipt-render" src="../assets/projects/terry/receipt-render-17.webp?v=2" alt="Два чека кофейни «Терри»" width="1080" height="1080" />
   </section>
-  <a class="terry-pdf-link" href="../assets/projects/terry/terry-case.pdf?v=4" download="terry-case.pdf">
+  <a class="terry-pdf-link" href="../assets/projects/terry/terry-case.pdf?v=5" download="terry-case.pdf">
     <span class="lang-ru" lang="ru">Скачать PDF</span><span class="lang-en" lang="en">Download PDF</span>
   </a>
 </div>
