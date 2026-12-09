@@ -38,13 +38,13 @@
 }
 @container tz (min-width: 800px) {
 .pf-tz [data-ab="1535578721"]{display:block;height:66.667cqw;background-color:rgb(10, 10, 10);overflow:hidden}
-.pf-tz .tz-e-1535578721-1762628335004{display:block;left:39.583cqw;top:22.917cqw;width:20.833cqw;z-index:3;mix-blend-mode:screen}
-.pf-tz .tz-e-1535578721-1762628335004 img{transform:matrix(1.3, 0, 0, 1.3, 0, 0);mix-blend-mode:screen}
+.pf-tz .tz-e-1535578721-1762628335004{display:block;left:39.583cqw;top:22.917cqw;width:20.833cqw;z-index:3}
+.pf-tz .tz-e-1535578721-1762628335004 img{transform:matrix(1.3, 0, 0, 1.3, 0, 0)}
 }
 @container tz (max-width: 799.98px) {
 .pf-tz [data-ab="1535578721"]{display:block;height:216.41cqw;background-color:rgb(10, 10, 10);overflow:hidden}
-.pf-tz .tz-e-1535578721-1762628335004{display:block;left:17.949cqw;top:74.872cqw;width:64.103cqw;z-index:3;mix-blend-mode:screen}
-.pf-tz .tz-e-1535578721-1762628335004 img{transform:matrix(0.832, 0, 0, 0.832, 0, 0);mix-blend-mode:screen}
+.pf-tz .tz-e-1535578721-1762628335004{display:block;left:17.949cqw;top:74.872cqw;width:64.103cqw;z-index:3}
+.pf-tz .tz-e-1535578721-1762628335004 img{transform:matrix(0.832, 0, 0, 0.832, 0, 0)}
 }
 @container tz (min-width: 800px) {
 .pf-tz [data-ab="1167986431"]{display:block;height:65cqw;background-color:rgb(232, 232, 232);overflow:hidden}
@@ -125,10 +125,13 @@
   }
 }
 
-/* Blend mode: screen — hide black pixels on GIF and surrounding images */
-#rec1535578721 .tn-elem[data-elem-id="1762628335004"],
-#rec1535578721 .tn-elem[data-elem-id="1762628335004"] .tn-atom,
-#rec1535578721 .tn-elem[data-elem-id="1762628335004"] .tn-atom__img,
+/* The vase fades on scroll, so match its black pixels to the backdrop
+   even when the animation puts the image on its own compositing layer. */
+.pf-tz .tz-e-1535578721-1762628335004 img {
+  filter: url(#ba-screen);
+}
+
+/* Blend mode: screen — hide black pixels on surrounding images */
 #rec1167900991 .tn-elem[data-elem-id="1752706219247"],
 #rec1167900991 .tn-elem[data-elem-id="1752706219247"] .tn-atom,
 #rec1167900991 .tn-elem[data-elem-id="1752706219247"] .tn-atom__img,
