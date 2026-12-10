@@ -335,7 +335,9 @@
     const ctx = c.getContext('2d', { willReadFrequently: true });
     if (!ctx) return null;
     c.setAttribute('aria-hidden', 'true');
-    c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none';
+    const sourceResolution = v.hasAttribute('data-screen-source-resolution');
+    if (sourceResolution) c.classList.add('tz-screen-source');
+    else c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none';
     const blackLevel = host?.hasAttribute('data-screen-video') ? 3 : 0;
     const fit = getComputedStyle(v).objectFit;
     const MAX = 720; // попиксельная обработка: холст не больше этого по стороне
@@ -344,7 +346,8 @@
       const bw = box.clientWidth, bh = box.clientHeight;
       if (!bw || !bh || v.readyState < 2 || !v.videoWidth) return;
       const k0 = Math.min((window.devicePixelRatio || 1), MAX / Math.max(bw, bh));
-      const cw = Math.max(1, Math.round(bw * k0)), ch = Math.max(1, Math.round(bh * k0));
+      const cw = sourceResolution ? v.videoWidth : Math.max(1, Math.round(bw * k0));
+      const ch = sourceResolution ? v.videoHeight : Math.max(1, Math.round(bh * k0));
       if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; }
       const k = (fit === 'contain' ? Math.min : Math.max)(cw / v.videoWidth, ch / v.videoHeight);
       const dw = v.videoWidth * k, dh = v.videoHeight * k;
