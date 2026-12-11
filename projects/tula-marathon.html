@@ -184,6 +184,7 @@
     .pf-marathon-colour [data-fx="scroll"] { opacity: 1 !important; }
   }
   .pf-marathon-races {
+    --pf-marathon-race-text-size: 13px;
     margin: clamp(56px, 10vw, 128px) auto;
     max-width: 1060px;
   }
@@ -192,6 +193,7 @@
   html[lang="en"] .pf-marathon-races .lang-ru { display: none; }
   .pd-body .pf-marathon .pf-marathon-race-hint {
     margin: clamp(32px, 6cqw, 68px) 0 10px; font-size: 13px; opacity: 0.72;
+    max-width: none; text-align: center;
   }
   .pf-marathon-race-nav {
     display: flex; gap: 8px; overflow-x: auto; padding: 4px;
@@ -199,11 +201,12 @@
   .pf-marathon-race-nav button {
     display: grid; justify-items: center; align-content: start; gap: 8px;
     flex: 1 0 96px; padding: 12px 8px;
-    background: transparent; border: 0; font: inherit; font-size: 13px; cursor: pointer;
-    color: color-mix(in srgb, currentColor 70%, transparent);
+    background: transparent; border: 0; font: inherit; font-size: var(--pf-marathon-race-text-size); cursor: pointer;
+    color: inherit;
   }
-  .pf-marathon-race-nav button:hover,
-  .pf-marathon-race-nav button[aria-pressed="true"] { color: inherit; }
+  .pf-marathon-race-nav button > :is(.lang-ru, .lang-en) { opacity: 0.48; }
+  .pf-marathon-race-nav button:hover > :is(.lang-ru, .lang-en) { opacity: 0.68; }
+  .pf-marathon-race-nav button[aria-pressed="true"] > :is(.lang-ru, .lang-en) { opacity: 1; }
   .pf-marathon-race-nav button:focus-visible { outline: 1px solid currentColor; outline-offset: -2px; }
   .pf-marathon-race-nav img {
     width: 52px; height: 52px; object-fit: contain;
@@ -215,23 +218,26 @@
     --race-icon-active-scale: 1.12;
     filter: none; opacity: 1;
   }
+  .pf-marathon-race-palette { display: flex; visibility: hidden; }
+  .pf-marathon-race-palette span { width: clamp(12px, 2cqw, 18px); height: 6px; }
+  .pf-marathon-race-nav button[aria-pressed="true"] .pf-marathon-race-palette { visibility: visible; }
   /* Match the apparent stroke weight without changing the original artwork. */
   .pf-marathon-race-nav :is([data-race="spring"], [data-race="autumn"]) { --race-icon-scale: 1.15; }
-  .pf-marathon-race-nav [data-race="evokom"] img { translate: 6px; }
+  .pf-marathon-race-nav [data-race="evokom"] :is(img, .pf-marathon-race-palette) { translate: 6px; }
   .pf-marathon-race-nav [data-race="night"] { --race-icon-scale: 0.76; }
   .pf-marathon-race-nav :is([data-race="tula880"], [data-race="dedov"]) { --race-icon-scale: 0.91; }
   @media (prefers-reduced-motion: no-preference) {
     .pf-marathon-race-nav img { transition: filter 180ms ease, opacity 180ms ease, transform 180ms ease; }
   }
   .pf-marathon-race-overview {
-    display: flex; align-items: center; justify-content: center;
-    gap: clamp(24px, 7cqw, 88px); margin: clamp(28px, 6cqw, 68px) 0;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center;
+    gap: clamp(20px, 5cqw, 56px); margin: clamp(32px, 7cqw, 78px) 0;
   }
-  .pf-marathon-race-overview img { width: clamp(75px, 16cqw, 158px); aspect-ratio: 1; object-fit: contain; }
-  .pf-marathon-race-palette { display: flex; gap: 8px; }
-  .pf-marathon-race-palette span {
-    width: clamp(16px, 4cqw, 40px); aspect-ratio: 1;
-    border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  .pd-body .pf-marathon .pf-marathon-race-description {
+    margin: 0; max-width: 34ch; font-size: var(--pf-marathon-race-text-size); line-height: 1.55;
+  }
+  .pf-marathon-race-overview > img {
+    width: clamp(75px, 16cqw, 158px); aspect-ratio: 1; object-fit: contain; justify-self: center;
   }
   .pf-marathon-race-gallery { display: grid; gap: clamp(24px, 5cqw, 56px); }
   .pf-marathon-race-venues { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -246,6 +252,7 @@
   .pf-marathon-race-gallery > figure img { aspect-ratio: 1; }
   .pf-marathon-races img { margin: 0; }
   @container (max-width: 460px) {
+    .pf-marathon-race-overview { grid-template-columns: minmax(0, 1fr); gap: 24px; }
     .pf-marathon-race-venues { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
@@ -450,9 +457,11 @@
   <h2 id="marathon-races-title"><span class="lang-ru">Забеги</span><span class="lang-en">Races</span></h2>
   <p class="pf-marathon-race-hint" id="marathon-race-hint"><span class="lang-ru">Выберите забег</span><span class="lang-en">Choose a race</span></p>
   <div class="pf-marathon-race-nav" role="group" aria-labelledby="marathon-race-hint"></div>
-  <div class="pf-marathon-race-overview" aria-live="polite">
+  <div class="pf-marathon-race-overview">
+    <p class="pf-marathon-race-description" aria-live="polite" aria-atomic="true">
+      <span class="lang-ru"></span><span class="lang-en"></span>
+    </p>
     <img alt="" decoding="async" />
-    <div class="pf-marathon-race-palette" role="img"></div>
   </div>
   <div class="pf-marathon-race-gallery">
     <div class="pf-marathon-race-venues"></div>
@@ -465,20 +474,49 @@
     if (!section) return;
 
     const races = [
-      { id: 'first', ru: 'Первая дорожка', en: 'First Track', colours: ['#2583b6', '#f37857', '#f2e7d8'], gates: 4, stages: 0 },
-      { id: 'spring', ru: 'Эстафета Весна', en: 'Spring Relay', colours: ['#61c78e', '#f8a03f', '#f2e7d8'], gates: 2, stages: 2 },
-      { id: 'autumn', ru: 'Эстафета Осень', en: 'Autumn Relay', colours: ['#f8a03f', '#61c78e', '#f2e7d8'], gates: 2, stages: 2 },
-      { id: 'evokom', ru: 'Эвоком', en: 'Evokom', colours: ['#e83e2c', '#237fba', '#f2e7d8'], gates: 7, stages: 7 },
-      { id: 'night', ru: 'Ночная Тула', en: 'Night Tula', colours: ['#6b68c7', '#39b3a5', '#25294e'], gates: 3, stages: 3 },
-      { id: 'tula880', ru: 'Тула 880', en: 'Tula 880', colours: ['#f3bf52', '#254576', '#aa668d'], gates: 3, stages: 3 },
-      { id: 'dedov', ru: 'Забег Дедов Морозов', en: 'Father Frost Run', colours: ['#e93f2c', '#a72121', '#f2e7d8'], gates: 1, stages: 1 },
+      {
+        id: 'first', ru: 'Первая дорожка', en: 'First Track', colours: ['#2583b6', '#f37857', '#f2e7d8'], gates: 4, stages: 0,
+        descriptionRu: 'Зимний старт сезона в крытом манеже «Тулица». В программе личные забеги и командные эстафеты на дорожке.',
+        descriptionEn: 'The season opens indoors at the Tulitsa arena, with individual track races and team relays.',
+      },
+      {
+        id: 'spring', ru: 'Эстафета Весна', en: 'Spring Relay', colours: ['#61c78e', '#f8a03f', '#f2e7d8'], gates: 2, stages: 2,
+        descriptionRu: 'Весенняя эстафета проходит в Белоусовском парке. Пять участников команды бегут по одному кругу, 4,2 км каждый.',
+        descriptionEn: 'In the spring relay at Belousov Park, five teammates each run one 4.2 km lap.',
+      },
+      {
+        id: 'autumn', ru: 'Эстафета Осень', en: 'Autumn Relay', colours: ['#f8a03f', '#61c78e', '#f2e7d8'], gates: 2, stages: 2,
+        descriptionRu: 'Осенью эстафета возвращается в Белоусовский парк. Команды делят 21 км на пять этапов, а один круг можно пробежать в личном зачёте.',
+        descriptionEn: 'The relay returns to Belousov Park in autumn. Teams split 21 km into five legs, and solo runners can race a single lap.',
+      },
+      {
+        id: 'evokom', ru: 'Эвоком', en: 'Evokom', colours: ['#e83e2c', '#237fba', '#f2e7d8'], gates: 7, stages: 7,
+        descriptionRu: 'Августовский полумарафон «Тула» в Белоусовском парке. В программе также забеги на 5 и 10 км и детские старты.',
+        descriptionEn: 'The Tula Half Marathon takes place in Belousov Park in August, alongside 5K, 10K, and children’s races.',
+      },
+      {
+        id: 'night', ru: 'Ночная Тула', en: 'Night Tula', colours: ['#6b68c7', '#39b3a5', '#25294e'], gates: 3, stages: 3,
+        descriptionRu: 'Летний забег по центру Тулы после заката. Участники выходят на 5 и 10 км, когда проспект Ленина уже освещён фонарями.',
+        descriptionEn: 'A summer race through central Tula after dark. Runners take on 5K and 10K routes along the lamplit Lenin Avenue.',
+      },
+      {
+        id: 'tula880', ru: 'Тула 880', en: 'Tula 880', colours: ['#f3bf52', '#254576', '#aa668d'], gates: 3, stages: 3,
+        descriptionRu: 'Полумарафон «Оружейная столица» проходит в День города по историческому центру. В 2026 году его посвятили 880-летию Тулы.',
+        descriptionEn: 'The Armoury Capital Half Marathon runs through the historic centre on City Day. The 2026 edition marked Tula’s 880th anniversary.',
+      },
+      {
+        id: 'dedov', ru: 'Забег Дедов Морозов', en: 'Father Frost Run', colours: ['#e93f2c', '#a72121', '#f2e7d8'], gates: 1, stages: 1,
+        descriptionRu: 'Предновогодний старт серии с костюмированным забегом на 1 км. В программе также дистанции на 5 и 10 км и детские забеги.',
+        descriptionEn: 'A festive end-of-year event with a 1 km costume run, as well as 5K, 10K, and children’s races.',
+      },
     ];
     const asset = (race, file, format = 'webp') => `assets/projects/tula-marathon/races/${race.id}-${file}.${format}`;
     const label = (ru, en) => `<span class="lang-ru">${ru}</span><span class="lang-en">${en}</span>`;
     const nav = section.querySelector('.pf-marathon-race-nav');
     const overview = section.querySelector('.pf-marathon-race-overview');
+    const descriptionRu = overview.querySelector('.pf-marathon-race-description .lang-ru');
+    const descriptionEn = overview.querySelector('.pf-marathon-race-description .lang-en');
     const badge = overview.querySelector('img');
-    const palette = overview.querySelector('.pf-marathon-race-palette');
     const venues = section.querySelector('.pf-marathon-race-venues');
     const shirt = section.querySelector('.pf-marathon-race-gallery > figure img');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -488,6 +526,8 @@
 
     nav.innerHTML = races.map(race => `<button type="button" data-race="${race.id}" aria-pressed="false">
       <img src="${asset(race, 'icon', 'svg')}" width="52" height="52" loading="lazy" decoding="async" alt="" />
+      <span class="pf-marathon-race-palette" aria-hidden="true">${race.colours.map(colour =>
+        `<span style="background:${colour}" title="${colour}"></span>`).join('')}</span>
       ${label(race.ru, race.en)}
     </button>`).join('');
 
@@ -495,10 +535,10 @@
       for (const button of nav.children) {
         button.setAttribute('aria-pressed', String(button.dataset.race === race.id));
       }
+      descriptionRu.textContent = race.descriptionRu;
+      descriptionEn.textContent = race.descriptionEn;
       badge.src = asset(race, 'badge');
       badge.alt = `${race.ru} / ${race.en}`;
-      palette.setAttribute('aria-label', `Палитра / Palette: ${race.colours.join(', ')}`);
-      palette.innerHTML = race.colours.map(colour => `<span style="background:${colour}" title="${colour}"></span>`).join('');
 
       const layouts = [
         { id: 'gate', ru: 'Ворота', en: 'Gates', count: race.gates },
