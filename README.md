@@ -22,6 +22,8 @@ sashamindrin/
 
 ## Adding a project
 
+See [case design rules](_tools/CASE-RULES.md) for shared typography, layout, motion, and review conventions.
+
 1. Create a folder `assets/projects/your-project-name/`
 2. Add `thumb.png` (square, min 600×600px)
 3. Copy a `.card` block in `index.html`, update `href`, `img src`, and `data-en` / `data-ru` labels

@@ -12,32 +12,160 @@
   }
 
   body.dark .pf-marathon img { mix-blend-mode: screen; }
-  .pf-marathon { margin: 0 -56px; padding: 0 56px 64px; isolation: isolate; background: var(--bg); }
+  .pf-marathon {
+    --pf-marathon-gutter: 56px;
+    container-type: inline-size;
+    margin: 0 calc(-1 * var(--pf-marathon-gutter));
+    padding: 0 var(--pf-marathon-gutter) 64px;
+    isolation: isolate; background: var(--bg);
+  }
   .pf-marathon .pf-lottie { margin: 0 auto; padding: clamp(24px, 7vw, 88px) 0; }
-  .pf-marathon-ribbons { margin: 0 -56px clamp(36px, 7vw, 88px); }
-  .pf-marathon-ribbons img { display: block; width: 100%; height: auto; margin: 0; }
-  @media (min-width: 769px) {
-    body.case-full .pf-marathon-ribbons img { height: 100svh; object-fit: cover; }
-  }
-  .pf-marathon-section p { color: inherit; opacity: 0.72; line-height: 1.65; }
-  .pf-marathon-section { margin: 0 0 clamp(56px, 9vw, 104px); }
-  .pf-marathon-section h3 { margin: 0 0 12px; font-size: clamp(20px, 2.8vw, 34px); font-weight: 400; }
-  .pf-marathon-section p { max-width: 62ch; margin: 0 0 24px; }
-  .pf-marathon-media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .pf-marathon-section img { display: block; width: 100%; height: auto; margin: 0; }
   .pf-marathon-story { max-width: 1080px; margin: 0 auto; }
-  .pf-marathon-download { text-align: center; }
-  .pf-marathon-download a {
-    display: inline-flex; align-items: center; gap: 10px; padding: 6px 0;
-    border-bottom: 1px solid var(--border); color: var(--fg); text-decoration: none;
-    font-size: 12px; letter-spacing: 0.06em; transition: color 0.25s ease, border-color 0.25s ease;
+  .pf-marathon-process { margin-bottom: clamp(76px, 13vw, 168px); }
+  .pf-marathon-process h2 {
+    margin: 0 0 clamp(52px, 9vw, 120px); font-size: clamp(18px, 2.2vw, 28px); font-weight: 400;
   }
-  .pf-marathon-download a:is(:hover, :focus-visible) { color: #ee493b; border-color: currentColor; }
-  .pf-marathon-download svg { width: 11px; height: 13px; flex: none; }
+  .pf-marathon-step {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: clamp(18px, 4vw, 48px); align-items: start;
+  }
+  .pf-marathon-step + .pf-marathon-step { margin-top: clamp(64px, 12vw, 156px); }
+  .pf-marathon-step-label { position: relative; margin: 0; font-size: clamp(12px, 1.25vw, 14px); line-height: 1.65; }
+  .pf-marathon-step:not(:last-child) .pf-marathon-step-label::before {
+    content: ''; position: absolute; top: calc(100% + 24px); left: 3px;
+    height: clamp(44px, 6vw, 88px); border-left: 1px solid currentColor; opacity: 0.32;
+  }
+  .pf-marathon-step:not(:last-child) .pf-marathon-step-label::after {
+    content: ''; position: absolute; top: calc(100% + 18px + clamp(44px, 6vw, 88px)); left: 0;
+    width: 7px; height: 7px; border: solid currentColor; border-width: 0 1px 1px 0;
+    opacity: 0.32; transform: rotate(45deg);
+  }
+  .pf-marathon-step-label h3 { margin: 0 0 8px; font-size: inherit; }
+  .pf-marathon-step-label > span { opacity: 0.82; }
+  .pf-marathon-step-art {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: center; gap: clamp(42px, 7vw, 92px) 16px;
+  }
+  .pf-marathon-step-art figure { margin: 0; width: min(58%, 144px); text-align: center; }
+  .pf-marathon-step-art figcaption { margin-top: 10px; font-size: clamp(11px, 1.05vw, 13px); opacity: 0.72; }
+  .pf-marathon-step-art img { display: block; width: 100%; height: auto; margin: 0; }
+  body.dark .pf-marathon-process img { mix-blend-mode: normal; }
+  .pf-marathon-step-art .pf-marathon-wide-example { grid-column: 1 / -1; width: min(85%, 520px); }
+  .pf-marathon-step-art .pf-marathon-detail-example { width: min(86%, 232px); }
+  .pf-marathon-step-art .pf-marathon-round-marks { width: min(100%, 302px); }
+  .pf-marathon-ribbon-render {
+    width: min(100%, 480px); margin: clamp(42px, 8vw, 104px) auto;
+  }
+  .pf-marathon-ribbon-render img { display: block; width: 100%; height: auto; margin: 0; }
+
+  .pf-marathon-axis-stage .pf-marathon-step-art {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(32px, 6vw, 72px);
+  }
+  .pf-marathon-lockups figure { width: min(100%, 281px); }
+  @media (max-width: 640px) {
+    .pf-marathon-step-art.pf-marathon-lockups figure { width: min(100%, 226px); }
+  }
+
+  .pf-marathon-step-art .pf-marathon-badges {
+    grid-column: 1 / -1; width: min(70%, 504px);
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center; gap: clamp(14px, 5vw, 64px);
+    padding: clamp(12px, 2.5vw, 32px) 0;
+  }
+  .pf-marathon-step-art .pf-marathon-badges img {
+    width: 100%; max-height: 312px; aspect-ratio: 1; object-fit: contain;
+  }
+
+  .pf-marathon-step-art .pf-marathon-pattern-cycle {
+    grid-column: 1 / -1; width: min(80%, 544px); aspect-ratio: 860 / 162;
+    display: grid; padding: 0;
+  }
+  .pf-marathon-pattern-cycle::before {
+    content: ''; grid-area: 1 / 1;
+    background: url('assets/projects/tula-marathon/logo-process/pattern-variants.webp') no-repeat;
+    background-size: 100% 800%;
+    background-position: 0 0;
+    animation: pf-marathon-variant 16s steps(8, jump-none) infinite;
+  }
+  @keyframes pf-marathon-variant {
+    to { background-position: 0 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pf-marathon-pattern-cycle::before { animation: none; }
+  }
+  .pf-marathon-pattern-outline, .pf-marathon-ribbon-detail {
+    position: relative; left: 50%; transform: translateX(-50%);
+    width: calc(100cqw + 2 * var(--pf-marathon-gutter));
+    margin: clamp(32px, 6vw, 80px) 0;
+  }
+  .pf-marathon-pattern-outline img, .pf-marathon-ribbon-detail img { display: block; width: 100%; height: auto; margin: 0; }
+  :is(.pf-marathon-pattern-outline, .pf-marathon-ribbon-detail) + .pf-marathon-step { margin-top: clamp(48px, 8vw, 104px); }
+  @media (max-width: 640px) {
+    .pf-marathon-step { grid-template-columns: 1fr; }
+    .pf-marathon-step:not(:last-child) .pf-marathon-step-label::before,
+    .pf-marathon-step:not(:last-child) .pf-marathon-step-label::after { display: none; }
+    .pf-marathon-step-art figure { width: min(64%, 116px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pf-marathon-process [data-fx="scroll"] { opacity: 1 !important; }
+  }
   @media (max-width: 768px) {
-    .pf-marathon { margin: 0 -20px; padding: 0 20px 48px; }
-    .pf-marathon-media { grid-template-columns: 1fr; }
-    .pf-marathon-ribbons { margin-inline: -20px; }
+    .pf-marathon { --pf-marathon-gutter: 20px; padding-bottom: 48px; }
+  }
+  .pf-marathon-colour {
+    --marathon-blue: #2381c4;
+    --marathon-red: #e74130;
+    --marathon-purple: #a845a5;
+    --marathon-milk: #f2e8dc;
+    margin-bottom: clamp(40px, 7vw, 88px);
+  }
+  .pf-marathon-colour h2 {
+    margin: 0 0 clamp(32px, 7vw, 92px); font-size: clamp(18px, 2.2vw, 28px); font-weight: 400;
+  }
+  .pf-marathon-colour-lead {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 24px; align-items: center;
+  }
+  .pd-body .pf-marathon-colour-lead p { margin: 0; font-size: clamp(12px, 1.25vw, 14px); line-height: 1.65; }
+  .pf-marathon-colour-lead img { display: block; width: min(45%, 140px); height: auto; margin: 0 auto; }
+  .pf-marathon-swatches, .pf-marathon-gradients { width: min(100%, 560px); margin-inline: auto; }
+  .pf-marathon-swatches { display: flex; justify-content: space-between; margin-block: clamp(30px, 7vw, 88px); }
+  .pf-marathon-colour figure:not(.pf-marathon-ribbon-detail) { margin: 0; }
+  .pf-marathon-colour figcaption { margin-top: 8px; font-size: 13px; line-height: 1.5; opacity: 0.72; }
+  .pf-marathon-swatch { display: block; width: clamp(44px, 9vw, 88px); height: clamp(24px, 4vw, 42px); }
+  .pf-marathon-swatch-blue { background: var(--marathon-blue); }
+  .pf-marathon-swatch-red { background: var(--marathon-red); }
+  .pf-marathon-swatch-milk { background: var(--marathon-milk); }
+  .pf-marathon-gradients { display: grid; gap: clamp(22px, 4vw, 42px); }
+  .pf-marathon-gradient-vivid { --midpoint: var(--marathon-purple); }
+  .pf-marathon-gradient-stops { display: flex; justify-content: space-between; padding: 0 3px 8px; }
+  .pf-marathon-gradient-stops i { width: 7px; height: 7px; border-radius: 50%; background: var(--marathon-blue); }
+  .pf-marathon-gradient-stops i:nth-child(2) { background: var(--midpoint); }
+  .pf-marathon-gradient-stops i:last-child { background: var(--marathon-red); }
+  .pf-marathon-gradient-bar {
+    display: block; height: clamp(22px, 4vw, 38px);
+    background: linear-gradient(90deg, var(--marathon-blue), var(--midpoint), var(--marathon-red));
+  }
+  .pf-marathon-swatch-accent { display: flex; justify-content: end; align-items: center; gap: 12px; }
+  .pf-marathon-swatch-accent .pf-marathon-swatch { width: 18px; height: 30px; }
+  .pf-marathon-swatch-accent figcaption { margin: 0; }
+  .pf-marathon-colour-badges {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center;
+    justify-items: center; gap: clamp(8px, 4vw, 48px);
+    width: min(100%, 720px); margin: clamp(44px, 9vw, 108px) auto;
+  }
+  .pf-marathon-colour-badges img, .pf-marathon-colour-pattern img {
+    display: block; width: 100%; height: auto; margin: 0;
+  }
+  .pf-marathon-colour figure.pf-marathon-colour-pattern { width: min(100%, 850px); margin-inline: auto; }
+  body.dark .pf-marathon-colour img { mix-blend-mode: normal; }
+  @media (max-width: 640px) {
+    .pf-marathon-colour-lead { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pf-marathon-colour [data-fx="scroll"] { opacity: 1 !important; }
   }
 </style>
 
@@ -53,33 +181,164 @@
   </lottie-player>
 </div>
 
-<figure class="pf-marathon-ribbons">
-  <img src="assets/projects/tula-marathon/race-ribbons.webp" alt="Ленты серии забегов / Ribbons for the race series" width="1920" height="1262" loading="lazy" decoding="async" />
-</figure>
-
-<div class="pf-marathon-story">
-  <section class="pf-marathon-section">
-    <h3><span class="lang-ru">Цвет и серия забегов</span><span class="lang-en">Colour and the race series</span></h3>
-    <p class="lang-ru">У марафона сине-красная палитра, а у отдельных забегов — свои сочетания цветов и знаки. Общая линия связывает их в одну серию.</p>
-    <p class="lang-en">The marathon uses blue and red. Individual races have their own colours and marks, tied together by the same graphic line.</p>
-    <div class="pf-marathon-media">
-      <img src="assets/projects/tula-marathon/colour-and-gradient.webp" alt="Палитра, градиент и паттерн марафона / Marathon colours, gradient, and pattern" width="1440" height="1471" loading="lazy" decoding="async" />
-      <img src="assets/projects/tula-marathon/relay-identity.webp" alt="Графика весенней и осенней эстафет / Spring and autumn relay graphics" width="1440" height="1413" loading="lazy" decoding="async" />
+<section class="pf-marathon-story pf-marathon-process" aria-labelledby="marathon-logo-process">
+  <h2 id="marathon-logo-process"><span class="lang-ru">Редизайн знака</span><span class="lang-en">Redesigning the mark</span></h2>
+  <div class="pf-marathon-step">
+    <h3 class="pf-marathon-step-label" data-fx="scroll"><span class="lang-ru">Прежний знак</span><span class="lang-en">Previous mark</span></h3>
+    <div class="pf-marathon-step-art">
+      <figure data-fx="scroll"><img src="assets/projects/tula-marathon/logo-process/previous-colour.webp" alt="Прежний знак в цвете / Previous mark in colour" width="440" height="239" loading="lazy" decoding="async" /></figure>
+      <figure data-fx="scroll"><img src="assets/projects/tula-marathon/logo-process/previous-white.webp" alt="Прежний знак в монохроме / Previous mark in monochrome" width="440" height="236" loading="lazy" decoding="async" /></figure>
     </div>
-  </section>
-  <section class="pf-marathon-section">
-    <h3><span class="lang-ru">На дистанции</span><span class="lang-en">On the course</span></h3>
-    <p class="lang-ru">Графика переходит с экипировки на стартовые арки и ленты. На каждом носителе линия меняет масштаб и собирает композицию.</p>
-    <p class="lang-en">The graphics run across race shirts, starting arches, and ribbons. The line changes scale to fit each format.</p>
-    <img src="assets/projects/tula-marathon/race-kit.webp" alt="Футболки и арки забега / Race shirts and arches" width="1440" height="1563" loading="lazy" decoding="async" />
-  </section>
-</div>
+  </div>
+  <div class="pf-marathon-step">
+    <div class="pf-marathon-step-label" data-fx="scroll">
+      <h3><span class="lang-ru">Новый знак</span><span class="lang-en">Redesigned mark</span></h3>
+      <span class="lang-ru">Упростить форму, сохранив основные элементы и узнаваемость.</span>
+      <span class="lang-en">Simplify the shape while keeping its main elements recognisable.</span>
+    </div>
+    <div class="pf-marathon-step-art">
+      <figure data-fx="scroll"><img src="assets/projects/tula-marathon/logo-process/redesign-colour.webp" alt="Новый знак в цвете / Redesigned mark in colour" width="440" height="267" loading="lazy" decoding="async" /></figure>
+      <figure data-fx="scroll"><img src="assets/projects/tula-marathon/logo-process/redesign-white.webp" alt="Новый знак в монохроме / Redesigned mark in monochrome" width="440" height="267" loading="lazy" decoding="async" /></figure>
+    </div>
+  </div>
+  <div class="pf-marathon-step">
+    <div class="pf-marathon-step-label" data-fx="scroll">
+      <h3><span class="lang-ru">Построение знака</span><span class="lang-en">How the mark is built</span></h3>
+      <span class="lang-ru">Сделать «Т» и «М» читаемее и добавить наклон, чтобы передать движение.</span>
+      <span class="lang-en">Make the letters easier to read and add a slant to suggest movement.</span>
+    </div>
+    <div class="pf-marathon-step-art">
+      <figure data-fx="scroll">
+        <img src="assets/projects/tula-marathon/logo-process/letter-t.webp" alt="" width="440" height="278" loading="lazy" decoding="async" />
+        <figcaption><span class="lang-ru">Т — Тульский</span><span class="lang-en">T — Tula</span></figcaption>
+      </figure>
+      <figure data-fx="scroll">
+        <img src="assets/projects/tula-marathon/logo-process/letter-m.webp" alt="" width="440" height="273" loading="lazy" decoding="async" />
+        <figcaption><span class="lang-ru">М — марафон</span><span class="lang-en">M — Marathon</span></figcaption>
+      </figure>
+      <figure data-fx="scroll">
+        <img src="assets/projects/tula-marathon/logo-process/location.webp" alt="" width="440" height="492" loading="lazy" decoding="async" />
+        <figcaption><span class="lang-ru">Метка места</span><span class="lang-en">Location marker</span></figcaption>
+      </figure>
+      <figure data-fx="scroll">
+        <img src="assets/projects/tula-marathon/logo-process/rhythm.webp" alt="" width="440" height="408" loading="lazy" decoding="async" />
+        <figcaption><span class="lang-ru">Пульс, темп, скорость</span><span class="lang-en">Pulse, pace, speed</span></figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="pf-marathon-step">
+    <h3 class="pf-marathon-step-label" data-fx="scroll"><span class="lang-ru">Элементы айдентики</span><span class="lang-en">Identity elements</span></h3>
+    <div class="pf-marathon-step-art">
+      <figure data-fx="scroll"><img src="assets/projects/tula-marathon/logo-process/mark-colour.webp" alt="Знак целиком / The complete mark" width="440" height="242" loading="lazy" decoding="async" /></figure>
+    </div>
+  </div>
+  <div class="pf-marathon-step">
+    <h3 class="pf-marathon-step-label" data-fx="scroll"><span class="lang-ru">Линия на основе «Т» и «М»</span><span class="lang-en">A line built from the letters</span></h3>
+    <div class="pf-marathon-step-art">
+      <figure data-fx="scroll"><img src="assets/projects/tula-marathon/logo-process/mark-letters.webp" alt="Буквы в знаке / The letters in the mark" width="440" height="249" loading="lazy" decoding="async" /></figure>
+      <figure data-fx="scroll"><img src="assets/projects/tula-marathon/logo-process/repeating-line.webp" alt="Буквы, собранные в повторяющуюся линию / Letters assembled into a repeating line" width="440" height="119" loading="lazy" decoding="async" /></figure>
+      <figure data-fx="scroll"><img src="assets/projects/tula-marathon/logo-process/joined-line.webp" alt="Вариант со слитыми буквами / Joined letters" width="453" height="144" loading="lazy" decoding="async" /></figure>
+      <figure data-fx="scroll"><img src="assets/projects/tula-marathon/logo-process/dotted-line.webp" alt="Вариант с точками / Letters separated by dots" width="494" height="158" loading="lazy" decoding="async" /></figure>
+    </div>
+  </div>
+  <div class="pf-marathon-step pf-marathon-axis-stage">
+    <div class="pf-marathon-step-label" data-fx="scroll">
+      <h3><span class="lang-ru">Паттерн</span><span class="lang-en">Pattern</span></h3>
+      <span class="lang-ru">Линии из «Т» и «М» повторяются и собираются в полосы.</span>
+      <span class="lang-en">Lines built from the letters repeat to form bands.</span>
+    </div>
+    <div class="pf-marathon-step-art">
+      <figure class="pf-marathon-pattern-cycle" role="img" aria-label="Восемь цветовых вариантов паттерна / Eight colour variations of the pattern"></figure>
+    </div>
+  </div>
+  <figure class="pf-marathon-pattern-outline" data-fx="scroll">
+    <img src="assets/projects/tula-marathon/logo-process/pattern-outline-wide.webp" alt="Контур повторяющихся букв / Outline of the repeating letters" width="2880" height="710" loading="lazy" decoding="async" />
+  </figure>
+  <div class="pf-marathon-step">
+    <div class="pf-marathon-step-label" data-fx="scroll">
+      <h3><span class="lang-ru">Точка как связка</span><span class="lang-en">The dot as a connector</span></h3>
+      <span class="lang-ru">Точка из знака разделяет фрагменты линии и задаёт паузы в рисунке.</span>
+      <span class="lang-en">The dot from the mark separates the segments and creates pauses in the pattern.</span>
+    </div>
+    <div class="pf-marathon-step-art">
+      <figure class="pf-marathon-detail-example" data-fx="scroll"><img src="assets/projects/tula-marathon/logo-process/dot-in-mark.webp" alt="Точка в знаке / Dot in the mark" width="288" height="178" loading="lazy" decoding="async" /></figure>
+      <figure class="pf-marathon-detail-example" data-fx="scroll"><img src="assets/projects/tula-marathon/logo-process/dot-in-line.webp" alt="Точка между фрагментами линии / Dot between line segments" width="473" height="315" loading="lazy" decoding="async" /></figure>
+    </div>
+  </div>
+  <figure class="pf-marathon-ribbon-render" data-fx="scroll">
+    <img src="assets/projects/tula-marathon/logo-process/ribbon-loops.webp" alt="Объёмный рендер лент с паттерном / 3D render of the patterned ribbons" width="923" height="1024" loading="lazy" decoding="async" />
+  </figure>
+  <div class="pf-marathon-step pf-marathon-axis-stage">
+    <div class="pf-marathon-step-label" data-fx="scroll">
+      <h3><span class="lang-ru">Круглые версии</span><span class="lang-en">Circular versions</span></h3>
+      <span class="lang-ru">Круг становится рамкой для знака. В паттерне к линии можно добавить название или дистанцию.</span>
+      <span class="lang-en">A circle frames the mark. The name or race distance can be added to the pattern.</span>
+    </div>
+    <div class="pf-marathon-step-art">
+      <figure class="pf-marathon-round-marks" data-fx="scroll"><img src="assets/projects/tula-marathon/logo-process/round-marks.webp" alt="Круглые версии знака / Circular versions of the mark" width="720" height="322" loading="lazy" decoding="async" /></figure>
+      <figure class="pf-marathon-badges" data-fx="scroll">
+        <img src="assets/projects/tula-marathon/logo-process/badge-2026.webp" alt="Значок с надписью «Тульский марафон 2026» / Tula Marathon 2026 badge" loading="lazy" decoding="async" />
+        <img src="assets/projects/tula-marathon/logo-process/badge-symbol.webp" alt="Значок с символом марафона / Badge with the marathon mark" loading="lazy" decoding="async" />
+      </figure>
+      <figure class="pf-marathon-wide-example" data-fx="scroll"><img src="assets/projects/tula-marathon/logo-process/named-pattern.webp" alt="Паттерн с названием марафона / Pattern with the marathon name" width="840" height="196" loading="lazy" decoding="async" /></figure>
+    </div>
+  </div>
+  <figure class="pf-marathon-ribbon-detail" data-fx="scroll">
+    <img src="assets/projects/tula-marathon/logo-process/ribbon-detail.webp" alt="Фактура лент с названием марафона и дистанцией 42 км / Ribbon detail with the marathon name and 42 km distance" width="1920" height="456" loading="lazy" decoding="async" />
+  </figure>
+  <div class="pf-marathon-step pf-marathon-axis-stage">
+    <div class="pf-marathon-step-label" data-fx="scroll">
+      <h3><span class="lang-ru">Шрифтовое написание</span><span class="lang-en">Wordmark</span></h3>
+      <span class="lang-ru">Название набрано Raleway. Оно работает отдельно, рядом со знаком и внутри паттерна.</span>
+      <span class="lang-en">The name is set in Raleway. It can sit on its own, next to the mark, or within the pattern.</span>
+    </div>
+    <div class="pf-marathon-step-art pf-marathon-lockups">
+      <figure data-fx="scroll"><img src="assets/projects/tula-marathon/logo-process/standalone-wordmark.webp" alt="Название отдельно / Standalone wordmark" width="603" height="151" loading="lazy" decoding="async" /></figure>
+      <figure data-fx="scroll"><img src="assets/projects/tula-marathon/logo-process/full-lockups.webp" alt="Цветная и монохромная версии логотипа / Colour and monochrome lockups" width="679" height="254" loading="lazy" decoding="async" /></figure>
+      <figure data-fx="scroll"><img src="assets/projects/tula-marathon/logo-process/horizontal-lockup.webp" alt="Горизонтальный логотип / Horizontal lockup" width="466" height="213" loading="lazy" decoding="async" /></figure>
+      <figure data-fx="scroll"><img src="assets/projects/tula-marathon/logo-process/pattern-lockup.webp" alt="Название в паттерне / Wordmark within the pattern" width="747" height="178" loading="lazy" decoding="async" /></figure>
+    </div>
+  </div>
+</section>
 
-<div class="pf-marathon-download">
-  <a href="assets/projects/tula-marathon/tula-marathon-brandbook.pdf" download="Tula-Marathon-Brandbook.pdf">
-    <svg viewBox="0 0 12 14" aria-hidden="true"><path d="M6 1v11M1.5 7.5 6 12l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
-    <span class="lang-ru">Скачать брендбук</span>
-    <span class="lang-en">Download the brand book</span>
-  </a>
-</div>
+<section class="pf-marathon-story pf-marathon-colour" aria-labelledby="marathon-colour-title">
+  <h2 id="marathon-colour-title"><span class="lang-ru">Цвет</span><span class="lang-en">Colour</span></h2>
+  <div class="pf-marathon-colour-lead" data-fx="scroll">
+    <p class="lang-ru">Синий и красный сохраняют узнаваемость марафона. Для перехода между ними добавили насыщенный пурпурный, а для светлых элементов — молочный.</p>
+    <p class="lang-en">Blue and red carry over from the original identity. Saturated purple connects them, and a warm off-white supports the lighter elements.</p>
+    <img src="assets/projects/tula-marathon/logo-process/mark-colour.webp" alt="" width="440" height="242" loading="lazy" decoding="async" />
+  </div>
+  <div class="pf-marathon-swatches" data-fx="scroll">
+    <figure>
+      <span class="pf-marathon-swatch pf-marathon-swatch-blue"></span>
+      <figcaption><span class="lang-ru">Синий</span><span class="lang-en">Blue</span></figcaption>
+    </figure>
+    <figure>
+      <span class="pf-marathon-swatch pf-marathon-swatch-red"></span>
+      <figcaption><span class="lang-ru">Красный</span><span class="lang-en">Red</span></figcaption>
+    </figure>
+  </div>
+  <div class="pf-marathon-gradients">
+    <figure class="pf-marathon-gradient pf-marathon-gradient-vivid" data-fx="scroll">
+      <span class="pf-marathon-gradient-stops" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="pf-marathon-gradient-bar" aria-hidden="true"></span>
+      <figcaption><span class="lang-ru">Пурпурный сохраняет насыщенность перехода.</span><span class="lang-en">A purple midpoint keeps the blend saturated.</span></figcaption>
+    </figure>
+    <figure class="pf-marathon-swatch-accent" data-fx="scroll">
+      <span class="pf-marathon-swatch pf-marathon-swatch-milk"></span>
+      <figcaption><span class="lang-ru">Молочный</span><span class="lang-en">Warm off-white</span></figcaption>
+    </figure>
+  </div>
+  <div class="pf-marathon-colour-badges">
+    <img data-fx="scroll" src="assets/projects/tula-marathon/colour/gradient-mark.webp" alt="Знак на градиенте / Mark on the gradient" width="322" height="319" loading="lazy" decoding="async" />
+    <img data-fx="scroll" src="assets/projects/tula-marathon/colour/gradient-ring.webp" alt="Круглая версия знака / Circular mark" width="326" height="324" loading="lazy" decoding="async" />
+    <img data-fx="scroll" src="assets/projects/tula-marathon/colour/gradient-badge.webp" alt="Рендер градиентного значка / Gradient badge render" width="319" height="331" loading="lazy" decoding="async" />
+  </div>
+  <figure class="pf-marathon-colour-pattern" data-fx="scroll">
+    <img src="assets/projects/tula-marathon/colour/gradient-pattern.webp" alt="Паттерн с переходом от синего к красному / Pattern fading from blue to red" width="1421" height="139" loading="lazy" decoding="async" />
+  </figure>
+  <figure class="pf-marathon-colour-ribbons pf-marathon-ribbon-detail" data-fx="scroll">
+    <img src="assets/projects/tula-marathon/colour/gradient-ribbons.webp" alt="Ленты марафона с градиентным паттерном / Marathon ribbons with the gradient pattern" width="1920" height="406" loading="lazy" decoding="async" />
+  </figure>
+</section>
 </div>
