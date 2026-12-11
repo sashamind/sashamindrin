@@ -4,7 +4,7 @@ slug:           volna
 title_ru:       Волна
 title_en:       Volna
 year:           2022
-tags:           logos, illustration, art
+tags:           logos
 
 description_ru: Концепция логотипа бренда «Волна».
 description_en: Logo concept for the Volna brand.

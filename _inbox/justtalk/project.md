@@ -4,7 +4,7 @@ slug:           justtalk
 title_ru:       Джасттолк
 title_en:       Justtalk
 year:           2025
-tags:           logos, web, interactive
+tags:           logos, branding, motion
 
 description_ru: Логотип и айдентика для JustTalk.
 description_en: Logo and identity for JustTalk.

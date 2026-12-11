@@ -4,7 +4,7 @@ slug:           nitka
 title_ru:       Нитка
 title_en:       Nitka
 year:           2020
-tags:           logos, branding
+tags:           logos, branding, motion, illustration
 
 description_ru: Нитка — авторский проект и большая мечта о возрождении русской чайной традиции.
 description_en: Nitka is an author's project and a big dream about the revival of the Russian tea tradition.

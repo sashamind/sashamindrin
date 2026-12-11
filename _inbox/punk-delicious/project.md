@@ -4,7 +4,7 @@ slug:           punk-delicious
 title_ru:       Панк делишс
 title_en:       Punk Delicious
 year:           2025
-tags:           logos, branding
+tags:           logos, branding, motion, illustration
 
 description_ru: Описание появится здесь.
 description_en: Description coming soon.

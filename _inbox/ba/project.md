@@ -4,7 +4,7 @@ slug:           ba
 title_ru:       Ба
 title_en:       Ba
 year:           2026
-tags:           logos, branding
+tags:           logos, branding, motion, interactive, illustration
 
 description_ru: «Ба» — ресторан по модели японского рамен-шопа, но с русской душой.
 description_en: «Ba» is a restaurant built on the model of a Japanese ramen shop — but with Russian soul.

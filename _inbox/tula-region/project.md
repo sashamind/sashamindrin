@@ -4,7 +4,7 @@ slug:           tula-region
 title_ru:       Тульский регион
 title_en:       Tula Region
 year:           2024
-tags:           branding, motion
+tags:           logos, branding, motion, interactive
 
 description_ru: Концепция логотипа и айдентики для продвижения туризма в Тульской области.
 description_en: Logo and identity concept for promoting tourism in the Tula Region.
