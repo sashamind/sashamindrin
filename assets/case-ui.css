@@ -1,6 +1,6 @@
 .sm-brief {
   font: 400 14px/1.5 Inter, system-ui, sans-serif;
-  color: #eee;
+  color: #999;
   container-type: inline-size;
   text-align: left;
 }
@@ -8,7 +8,7 @@
 .sm-brief > div { display: grid; grid-template-columns: 6em 1fr; gap: 12px; margin: 7px 0; }
 .sm-brief dt {
   font: 11px/1.5 ui-monospace, monospace;
-  color: #aaa;
+  color: #888;
   letter-spacing: .05em;
 }
 .sm-brief dt { padding-top: 3px; }

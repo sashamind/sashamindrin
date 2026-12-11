@@ -1338,7 +1338,7 @@ function setupFrameCase(frame, p) {
   if (!doc?.body) return;
   const css = doc.createElement('link');
   css.rel = 'stylesheet';
-  css.href = new URL('assets/case-ui.css?v=2', document.baseURI);
+  css.href = new URL('assets/case-ui.css?v=3', document.baseURI);
   doc.head.append(css);
   const header = doc.querySelector('.pf-header');
   if (header && briefs[p.folder]) {
