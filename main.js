@@ -34,6 +34,9 @@ function applyLang(lang) {
     }
   });
 
+  observedFrame?.contentDocument?.querySelectorAll('.sm-brief [data-en]').forEach(el => {
+    el.textContent = el.dataset[lang];
+  });
   const projectBody = document.getElementById('projectBody');
   if (projectBody) applyLangSections(projectBody, lang);
 
@@ -109,6 +112,7 @@ function applyLangSections(container, lang) {
 // Пустое состояние: пока не выбран проект — короткая справка обо мне,
 // ниже — простая линейная стрелка к списку слева.
 function renderEmpty() {
+  resetProgress();
   activeProjectId = null;
   if (caseExpand) caseExpand.hidden = true;
   setCaseFull(false);
@@ -726,6 +730,8 @@ async function renderProject(id, { updateUrl = true, replaceUrl = false } = {}) 
   endIntro(); // кейс открыли во время заставки — показываем всё сразу
   const project = projectsData.find(p => p.id === id);
   if (!project) return;
+  resetProgress();
+  if (innerWidth <= 768) window.scrollTo(0, 0);
   activeProjectId = id;
   if (caseExpand) caseExpand.hidden = false;
   if (updateUrl) writeUrl(project, replaceUrl);
@@ -790,7 +796,9 @@ async function renderProject(id, { updateUrl = true, replaceUrl = false } = {}) 
       if (iframe) {
         iframe.addEventListener('load', () => {
           clearTimeout(guard);
+          if (!iframe.isConnected || activeProjectId !== id) return;
           hookIframeNav(iframe);
+          setupFrameCase(iframe, project);
           hide();
         });
       } else {
@@ -812,6 +820,7 @@ async function renderProject(id, { updateUrl = true, replaceUrl = false } = {}) 
 
       // шапка из projectsData и содержимое кейса появляются вместе
       panel.innerHTML = projectHeaderMarkup(project, currentLang);
+      progressObserver.observe(panel.firstElementChild);
       const body = document.getElementById('projectBody');
       while (holder.firstChild) body.appendChild(holder.firstChild);
       applyLangSections(body, currentLang);
@@ -831,9 +840,17 @@ async function renderProject(id, { updateUrl = true, replaceUrl = false } = {}) 
       scrollFxCleanup = (fxOff || tzOff) ? () => { if (fxOff) fxOff(); if (tzOff) tzOff(); } : null;
     }
   } catch {
-    // кейс не загрузился — хотя бы название и описание, а не пустая панель
     if (activeProjectId !== id) return;
     panel.innerHTML = projectHeaderMarkup(project, currentLang);
+    const body = panel.querySelector('#projectBody');
+    const ru = currentLang === 'ru';
+    body.innerHTML = `
+      <div role="alert" data-en="Couldn’t load the project." data-ru="Не удалось загрузить проект.">
+        ${ru ? 'Не удалось загрузить проект.' : 'Couldn’t load the project.'}
+      </div>
+      <button type="button" style="margin-top:12px;font:inherit;color:inherit;text-decoration:underline;cursor:pointer"
+        data-en="Try again" data-ru="Повторить загрузку">${ru ? 'Повторить загрузку' : 'Try again'}</button>`;
+    body.querySelector('button').addEventListener('click', () => renderProject(id, { updateUrl: false }));
   }
 }
 
@@ -912,7 +929,8 @@ function projectHeaderMarkup(project, t) {
           </div>
         </div>
       </div>
-      ${descMarkup(project, t)}
+      ${briefMarkup(project)}
+      ${briefs[project.folder] ? `<details class="pd-more sm-more"><summary>${caseText(['О проекте','About the project'])}</summary>${descMarkup(project,t)}</details>` : descMarkup(project,t)}
       <div class="pd-body" id="projectBody"></div>
       ${caseCtaMarkup(t)}
     </div>
@@ -932,6 +950,10 @@ function descMarkup(project, t) {
         </div>
       </div>`;
   }
+  if (briefs[project.folder]) {
+    const rest = parts => [parts[0], ...parts.slice(3)].join('<br><br>');
+    return `<div class="pd-desc"><div data-en="${rest(en)}" data-ru="${rest(ru)}">${rest(t === 'en' ? en : ru)}</div></div>`;
+  }
   // в абзацах «Задача:», «Решение:»… текст после подписи приглушён
   const label = h => h.replace(/^(Task|Solution|Scope|Result|Задача|Решение|Объём работ|Результат):([\s\S]*)$/, '$1:<span class=\'pd-dim\'>$2</span>');
   en.forEach((x, i) => { en[i] = label(x); });
@@ -948,8 +970,84 @@ function descMarkup(project, t) {
       </div>`;
 }
 
-// Призыв в конце кейса: дочитавший до конца — самый тёплый посетитель.
-// Тексты и порядок каналов разные: иностранцу — почта, в России — Telegram.
+// Короткая версия для первого экрана. Полный текст остаётся в projectsData.
+const briefs = {
+  ba: [
+    ['Придумать стиль для щичной, устроенной как японский рамен-шоп.', 'Create an identity for a Russian cabbage soup bistro modelled on a Japanese ramen shop.'],
+    ['Найти общие формы в русской и японской графике.', 'Find forms shared by Russian and Japanese graphic traditions.'],
+    ['Айдентика, анимация', 'Identity, motion']],
+  nitka: [
+    ['Создать айдентику для бренда русского чая.', 'Build an identity for a Russian tea brand.'],
+    ['Провести красную нить от знака до упаковки и анимации.', 'Carry a red thread from the logo through packaging and animation.'],
+    ['Айдентика, иллюстрация, анимация', 'Identity, illustration, motion']],
+  'tula-marathon': [
+    ['Обновить стиль марафона и объединить серию забегов.', 'Redesign the marathon identity and bring the races together.'],
+    ['Связать знаки, паттерны и разметку трассы непрерывной линией.', 'Use one continuous line across logos, patterns and course graphics.'],
+    ['Логотип, айдентика', 'Logo, identity']],
+  'punk-delicious': [
+    ['Разработать знак и стиль ресторана.', 'Design a logo and identity for a restaurant.'],
+    ['Превратить части абстрактного знака в набор графических форм.', 'Turn parts of an abstract mark into a family of graphic shapes.'],
+    ['Логотип, айдентика', 'Logo, identity']],
+  puppai: [
+    ['Создать иконку приложения для наблюдения за здоровьем питомцев.', 'Design an app icon for a pet health monitor.'],
+    ['Соединить образ щенка и тему искусственного интеллекта в подвижном знаке.', 'Combine a puppy and the idea of AI in an animated mark.'],
+    ['Логотип, анимация', 'Logo, motion']],
+  'tula-region': [
+    ['Переосмыслить герб области для туристического бренда.', 'Reinterpret the regional coat of arms for a tourism brand.'],
+    ['Из геометрии герба собрать сетку для знака, узоров и интерактивной графики.', 'Build a grid from the heraldic shapes for the logo, patterns and interactive graphics.'],
+    ['Айдентика, интерактив', 'Identity, interaction design']],
+  justtalk: [
+    ['Придумать знак для сервиса разговорной практики с ИИ.', 'Create a logo for an AI conversation practice app.'],
+    ['Передать звучание голоса несколькими простыми формами.', 'Capture the sound of a voice in a few simple shapes.'],
+    ['Концепция логотипа', 'Logo concept']],
+  volna: [
+    ['Разработать логотип для «Волны».', 'Design a logo for Volna.'],
+    ['Совместить волну, чашку и кофейное зерно в одном силуэте.', 'Combine a wave, a cup and a coffee bean in one silhouette.'],
+    ['Концепция логотипа', 'Logo concept']]
+};
+
+function caseText([ru,en]) {
+  return `<span data-ru="${ru}" data-en="${en}">${currentLang === 'ru' ? ru : en}</span>`;
+}
+
+function briefMarkup(p) {
+  const b = briefs[p.folder];
+  if (!b) return '';
+  const labels = [['Задача','Task'],['Идея','Idea'],['Роль','Role']];
+  return '<dl class="sm-brief">' + labels.map((label,i) =>
+    `<div><dt>${caseText(label)}</dt><dd>${caseText(b[i])}</dd></div>`).join('') + '</dl>';
+}
+
+function visibleProjects() {
+  return allCards.filter(c => c.style.display !== 'none')
+    .map(c => projectsData.find(p => p.id === c.dataset.id)).filter(p => p && !p.hidden);
+}
+
+function adjacentProject(step) {
+  const list = visibleProjects();
+  const i = list.findIndex(p => p.id === activeProjectId);
+  return list[i < 0 ? (step > 0 ? 0 : list.length - 1) : (i + step + list.length) % list.length];
+}
+
+function goToCase(p) {
+  if (!p || p.id === activeProjectId) return;
+  renderProject(p.id);
+  const card = allCards.find(c => c.dataset.id === p.id);
+  if (card) {
+    scrollToCard(card);
+    if (innerWidth > 768) card.scrollIntoView({block:'nearest'});
+  }
+}
+
+function quickBrowse(e) {
+  if (!allCards.length || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey ||
+      !['ArrowLeft','ArrowRight'].includes(e.key) || navMenu.classList.contains('open') || document.querySelector('.bh-zoom.is-open') ||
+      e.target.isContentEditable || e.target.closest?.('input,textarea,select,video,audio,[role="slider"],[role="tablist"],[aria-roledescription="carousel"],.t-slds')) return;
+  e.preventDefault();
+  if (!e.repeat) goToCase(adjacentProject(e.key === 'ArrowRight' ? 1 : -1));
+}
+window.addEventListener('keydown', quickBrowse);
+
 function caseCtaMarkup(t) {
   const en = 'Have a project in&nbsp;mind? Tell me what you\u2019re building and&nbsp;when you need&nbsp;it<br>— I\u2019ll get back to&nbsp;you soon.';
   const ru = 'Есть задача? Напишите пару слов о&nbsp;проекте и&nbsp;сроках<br>— отвечу в&nbsp;ближайшее время.';
@@ -962,6 +1060,41 @@ function caseCtaMarkup(t) {
         </div>
       </div>`;
 }
+
+const progressLine = document.createElement('div');
+progressLine.className = 'sm-progress';
+progressLine.hidden = true;
+document.body.append(progressLine);
+let observedFrame = null;
+const progressObserver = new ResizeObserver(updateProgress);
+function updateProgress() {
+  if (!activeProjectId || !panelEl) { progressLine.hidden = true; return; }
+  const rect = panelEl.getBoundingClientRect();
+  const inner = observedFrame?.contentDocument?.scrollingElement;
+  const mobile = getComputedStyle(panelEl).overflowY === 'visible';
+  const scroller = inner || panelEl;
+  const page = !inner && mobile;
+  const height = page ? innerHeight : scroller.clientHeight;
+  const range = scroller.scrollHeight - height;
+  const y = page ? -rect.top : scroller.scrollTop;
+  progressLine.hidden = range < height || y <= 0 || rect.bottom < 0;
+  if (progressLine.hidden) return;
+  const top = Math.max(0, rect.top);
+  const right = Math.min(document.documentElement.clientWidth, rect.left + panelEl.clientWidth);
+  Object.assign(progressLine.style, {
+    left: (right - 2) + 'px',
+    top: top + 'px',
+    height: Math.max(0, Math.min(innerHeight, rect.bottom) - top) + 'px',
+    transform: 'scaleY(' + Math.min(1, y / range) + ')'
+  });
+}
+function resetProgress() {
+  observedFrame = null;
+  progressObserver.disconnect();
+  progressLine.hidden = true;
+}
+window.addEventListener('resize', updateProgress);
+window.addEventListener('scroll', updateProgress, {passive:true});
 
 const tryLoad = src => new Promise((res, rej) => {
   const img = new Image();
@@ -1194,11 +1327,30 @@ window.addEventListener('scroll', winNavScroll, { passive: true });
 // панель со своим скроллом (десктоп; на мобильном overflow: visible)
 const panelEl = document.getElementById('panelDetail');
 if (panelEl) {
+  panelEl.addEventListener('scroll', updateProgress, {passive:true});
   panelEl.addEventListener('scroll', makeNavScroll(() => panelEl.scrollTop, 'panel'),
     { passive: true });
 }
 
 // кейсы-iframe скроллятся внутри себя — вешаем ту же логику на их окно
+function setupFrameCase(frame, p) {
+  const doc = frame.contentDocument;
+  if (!doc?.body) return;
+  const css = doc.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = new URL('assets/case-ui.css?v=2', document.baseURI);
+  doc.head.append(css);
+  const header = doc.querySelector('.pf-header');
+  if (header && briefs[p.folder]) {
+    header.querySelectorAll('.pf-desc,.pf-more').forEach(el => el.hidden = true);
+    header.insertAdjacentHTML('beforeend', briefMarkup(p));
+  }
+  observedFrame = frame;
+  frame.contentWindow.addEventListener('keydown', quickBrowse);
+  frame.contentWindow.addEventListener('scroll', updateProgress, {passive:true});
+  progressObserver.observe(doc.body);
+}
+
 function hookIframeNav(iframe) {
   try {
     const w = iframe.contentWindow;
@@ -1262,6 +1414,7 @@ function setCaseFull(on) {
   caseExpand.dataset.ru = on ? 'свернуть' : 'развернуть';
   caseExpand.textContent = currentLang === 'en' ? caseExpand.dataset.en : caseExpand.dataset.ru;
   recheckTz();
+  requestAnimationFrame(updateProgress);
 }
 
 if (caseExpand) {
@@ -1282,6 +1435,7 @@ document.addEventListener('keydown', e => {
 window.addEventListener('resize', () => {
   if (window.innerWidth <= 768 && document.body.classList.contains('case-full')) setCaseFull(false);
   recheckTz();
+  requestAnimationFrame(updateProgress);
 });
 
 

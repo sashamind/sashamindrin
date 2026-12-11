@@ -606,7 +606,7 @@ button.card {
 .case-expand {
   position: absolute;
   top: 12px;
-  right: 16px;
+  right: 32px;
   z-index: 9;
   font-family: var(--font-mono);
   font-size: 8px;

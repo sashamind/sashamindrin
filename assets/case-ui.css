@@ -1,0 +1,27 @@
+.sm-brief {
+  font: 400 14px/1.5 Inter, system-ui, sans-serif;
+  color: #eee;
+  container-type: inline-size;
+  text-align: left;
+}
+.sm-brief { margin: 0 0 20px; }
+.sm-brief > div { display: grid; grid-template-columns: 6em 1fr; gap: 12px; margin: 7px 0; }
+.sm-brief dt {
+  font: 11px/1.5 ui-monospace, monospace;
+  color: #aaa;
+  letter-spacing: .05em;
+}
+.sm-brief dt { padding-top: 3px; }
+.sm-brief dd { margin: 0; max-width: 62ch; text-wrap: pretty; }
+.sm-more { margin: 0 0 32px; }
+.sm-progress {
+  position: fixed;
+  width: 2px;
+  background: #eee;
+  pointer-events: none;
+  transform-origin: top;
+  z-index: 9999;
+}
+@container (max-width: 600px) {
+  .sm-brief > div { grid-template-columns: 4em 1fr; gap: 8px; font-size: 13px; }
+}

@@ -853,7 +853,7 @@
   @media (max-width: 640px) { #pf-patterns { gap: calc(8px + 6cqw); padding-bottom: 48px; } .pf-fabric-ctl { font-size: 11px; padding-bottom: 8px; } }
 </style>
 <div id="pf-patterns">
-    <div class="pf-layer pf-line"><video src="assets/projects/tula-region/pattern-ribbon.mp4" data-screen-source-resolution muted autoplay loop playsinline preload="auto" width="3000" height="200"></video></div>
+    <div class="pf-layer pf-line"><video data-lazy-video="assets/projects/tula-region/pattern-ribbon-web.mp4" data-screen-source-resolution muted loop playsinline preload="none" width="3000" height="200"></video></div>
     <div class="pf-layer"><img src="shh-creative/media/tularegion-pattern-7.webp" alt="" width="1920" height="1080" decoding="async" /></div>
     <div class="pf-layer pf-fabric-wrap">
       <div class="pf-fabric-ctl"><span class="lang-en">colourway</span><span class="lang-ru">сочетание</span><button type="button" class="pf-sw" data-i="0" aria-pressed="true" title="красный" aria-label="красный" style="background:#EF4136;--dot:#9C2418"></button><button type="button" class="pf-sw" data-i="1" aria-pressed="false" title="красный с жёлтым" aria-label="красный с жёлтым" style="background:#EF4136;--dot:#FDBA12"></button><button type="button" class="pf-sw" data-i="2" aria-pressed="false" title="угольный с жёлтым" aria-label="угольный с жёлтым" style="background:#43403E;--dot:#FDBA12"></button><button type="button" class="pf-sw" data-i="3" aria-pressed="false" title="чёрный с красным" aria-label="чёрный с красным" style="background:#1C1A19;--dot:#EF4136"></button></div>
@@ -1553,6 +1553,7 @@
   var pending = false;
 
   function prime(v) {
+    if (v.hasAttribute('data-lazy-video')) return;
     if (seen) { if (seen.has(v)) return; seen.add(v); }
     v.muted = true;
     v.defaultMuted = true;
@@ -1565,6 +1566,7 @@
   }
 
   function attempt(v) {
+    if (v.hasAttribute('data-lazy-video')) return;
     var p;
     try { p = v.play(); } catch (e) { return; }
     if (p && p.then) {

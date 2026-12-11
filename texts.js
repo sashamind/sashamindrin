@@ -141,11 +141,13 @@ const postsData = [
 ];
 
 let activePostId = null;
+let postRequest = 0;
 
 async function renderPost(id) {
   const post = postsData.find(p => p.id === id);
   if (!post) return;
   activePostId = id;
+  const request = ++postRequest;
 
   document.querySelectorAll('.post-item[data-id]').forEach(item => {
     item.classList.toggle('active', item.dataset.id === id);
@@ -185,12 +187,14 @@ async function renderPost(id) {
     const res = await fetch(`posts/${post.slug}.html`);
     if (!res.ok) throw new Error();
     const html = await res.text();
+    if (request !== postRequest) return;
     const body = document.getElementById('postBody');
     if (body) {
       body.innerHTML = html;
       applyLangSections(body, currentLang);
     }
   } catch {
+    if (request !== postRequest) return;
     const body = document.getElementById('postBody');
     if (body) body.innerHTML = `<p class="post-empty">Content coming soon.</p>`;
   }

@@ -287,14 +287,18 @@
     if (ro) ro.observe(tz);
     // видео грузятся и играют, только когда рядом с экраном: в кейсе их
     // бывает десяток, и сразу все они тянули бы мегабайты на телефоне
+    function playVideo(v) {
+      if (v.dataset.lazyVideo && !v.hasAttribute('src')) v.src = v.dataset.lazyVideo;
+      v.play()?.catch(() => {});
+    }
     const vio = 'IntersectionObserver' in window ? new IntersectionObserver(en => {
       en.forEach(e => {
         const v = e.target;
-        if (e.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+        if (e.isIntersecting) playVideo(v);
         else v.pause();
       });
     }, { rootMargin: '300px 0px' }) : null;
-    tz.querySelectorAll('video').forEach(v => { if (vio) vio.observe(v); else v.play(); });
+    root.querySelectorAll('[data-tz] video, video[data-lazy-video]').forEach(v => { if (vio) vio.observe(v); else playVideo(v); });
     // видео, наложенные «экраном», — через холст (см. screenVideo ниже)
     const screenOffs = [];
     root.querySelectorAll('video').forEach(v => { const stop = screenVideo(v); if (stop) screenOffs.push(stop); });

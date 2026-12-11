@@ -26,7 +26,17 @@ _inbox/**/*.ai
 _inbox/**/*.psd
 _inbox/**/*.fig
 _inbox/**/page.html
+_inbox/terry/media/*
+!_inbox/terry/media/.gitkeep
 
 # Экспорт материалов для соцсетей и площадок (Behance, Instagram…) —
 # собирается скриптами локально, на сайт не публикуется.
 _export/
+
+# Все новые вложения локальны независимо от расширения.
+# Разрешаем только служебные файлы в стандартной структуре.
+/_inbox/**
+!/_inbox/**/
+!/_inbox/README.md
+!/_inbox/*/project.md
+!/_inbox/*/media/.gitkeep
