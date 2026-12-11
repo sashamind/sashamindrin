@@ -4,7 +4,7 @@ slug:           tula-marathon
 title_ru:       Тульский марафон
 title_en:       Tula Marathon
 year:           2026
-tags:           logos, motion
+tags:           logos, branding, motion
 
 description_ru: Концепция редизайна логотипа и айдентика Тульского марафона.
 description_en: Logo redesign concept and identity for the Tula Marathon.

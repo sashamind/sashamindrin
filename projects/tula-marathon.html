@@ -1,36 +1,47 @@
 <style>
-  /* Мейнбук встроен во всю ширину панели кейса: отрицательные поля гасят
-     её собственный padding (56px на десктопе, 20px на мобиле).
-     isolation + собственный фон — чтобы screen смешивался именно с фоном
-     страницы, а не с тем, что окажется под панелью. */
-  .pf-mainbook {
-    margin: 56px -56px 0;
-    line-height: 0; /* убирает зазоры между строчными картинками */
-    isolation: isolate;
-    background: var(--bg);
+  @font-face {
+    font-family: 'Raleway Marathon';
+    src: url('assets/projects/tula-marathon/raleway-variable.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
   }
-  .pf-mainbook img {
-    width: 100%;
-    height: auto;
-    display: block;
-    vertical-align: top;
-    /* .pd-body img задаёт margin: 32px 0 — полосы должны стыковаться
-       вплотную, иначе страница распадается на куски. Перекрытия в минус
-       пиксель тут быть не должно: под screen нахлёст двух полос дал бы
-       светлый шов, а обычный зазор невидим — он того же цвета, что и
-       чёрная подложка макета после блендинга. */
-    margin: 0;
+  .pf-marathon,
+  .pd-body .pf-marathon p {
+    font-family: 'Raleway Marathon', 'Inter', sans-serif;
   }
-  /* Чёрная подложка мейнбука уходит в фон страницы. Только в тёмной теме:
-     на белом фоне screen выжег бы полосы целиком. */
-  body.dark .pf-mainbook img {
-    mix-blend-mode: screen;
+
+  body.dark .pf-marathon img { mix-blend-mode: screen; }
+  .pf-marathon { margin: 0 -56px; padding: 0 56px 64px; isolation: isolate; background: var(--bg); }
+  .pf-marathon .pf-lottie { margin: 0 auto; padding: clamp(24px, 7vw, 88px) 0; }
+  .pf-marathon-ribbons { margin: 0 -56px clamp(36px, 7vw, 88px); }
+  .pf-marathon-ribbons img { display: block; width: 100%; height: auto; margin: 0; }
+  @media (min-width: 769px) {
+    body.case-full .pf-marathon-ribbons img { height: 100svh; object-fit: cover; }
   }
+  .pf-marathon-section p { color: inherit; opacity: 0.72; line-height: 1.65; }
+  .pf-marathon-section { margin: 0 0 clamp(56px, 9vw, 104px); }
+  .pf-marathon-section h3 { margin: 0 0 12px; font-size: clamp(20px, 2.8vw, 34px); font-weight: 400; }
+  .pf-marathon-section p { max-width: 62ch; margin: 0 0 24px; }
+  .pf-marathon-media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .pf-marathon-section img { display: block; width: 100%; height: auto; margin: 0; }
+  .pf-marathon-story { max-width: 1080px; margin: 0 auto; }
+  .pf-marathon-download { text-align: center; }
+  .pf-marathon-download a {
+    display: inline-flex; align-items: center; gap: 10px; padding: 6px 0;
+    border-bottom: 1px solid var(--border); color: var(--fg); text-decoration: none;
+    font-size: 12px; letter-spacing: 0.06em; transition: color 0.25s ease, border-color 0.25s ease;
+  }
+  .pf-marathon-download a:is(:hover, :focus-visible) { color: #ee493b; border-color: currentColor; }
+  .pf-marathon-download svg { width: 11px; height: 13px; flex: none; }
   @media (max-width: 768px) {
-    .pf-mainbook { margin: 32px -20px 0; }
+    .pf-marathon { margin: 0 -20px; padding: 0 20px 48px; }
+    .pf-marathon-media { grid-template-columns: 1fr; }
+    .pf-marathon-ribbons { margin-inline: -20px; }
   }
 </style>
 
+<div class="pf-marathon">
 <div class="pf-lottie">
   <lottie-player
     src="shh-creative/media/tula_marafon_lottie.json"
@@ -42,44 +53,33 @@
   </lottie-player>
 </div>
 
-<div class="pf-mainbook">
-  <!-- 01/06 -->
-  <img src="shh-creative/media/tulamarafon-01-01.webp" alt="" width="1920" height="2331" decoding="async" />
-  <img src="shh-creative/media/tulamarafon-01-02.webp" alt="" width="1920" height="2331" loading="lazy" decoding="async" />
-  <img src="shh-creative/media/tulamarafon-01-03.webp" alt="" width="1920" height="2331" loading="lazy" decoding="async" />
-  <img src="shh-creative/media/tulamarafon-01-04.webp" alt="" width="1920" height="2331" loading="lazy" decoding="async" />
-  <img src="shh-creative/media/tulamarafon-01-05.webp" alt="" width="1920" height="2331" loading="lazy" decoding="async" />
-  <img src="shh-creative/media/tulamarafon-01-06.webp" alt="" width="1920" height="2331" loading="lazy" decoding="async" />
-  <!-- 02/06 -->
-  <img src="shh-creative/media/tulamarafon-02-01.webp" alt="" width="1920" height="2219" loading="lazy" decoding="async" />
-  <img src="shh-creative/media/tulamarafon-02-02.webp" alt="" width="1920" height="2219" loading="lazy" decoding="async" />
-  <img src="shh-creative/media/tulamarafon-02-03.webp" alt="" width="1920" height="2219" loading="lazy" decoding="async" />
-  <img src="shh-creative/media/tulamarafon-02-04.webp" alt="" width="1920" height="2219" loading="lazy" decoding="async" />
-  <img src="shh-creative/media/tulamarafon-02-05.webp" alt="" width="1920" height="2219" loading="lazy" decoding="async" />
-  <img src="shh-creative/media/tulamarafon-02-06.webp" alt="" width="1920" height="2219" loading="lazy" decoding="async" />
-  <!-- 03/06 -->
-  <img src="shh-creative/media/tulamarafon-03-01.webp" alt="" width="1920" height="2330" loading="lazy" decoding="async" />
-  <img src="shh-creative/media/tulamarafon-03-02.webp" alt="" width="1920" height="2330" loading="lazy" decoding="async" />
-  <img src="shh-creative/media/tulamarafon-03-03.webp" alt="" width="1920" height="2330" loading="lazy" decoding="async" />
-  <img src="shh-creative/media/tulamarafon-03-04.webp" alt="" width="1920" height="2330" loading="lazy" decoding="async" />
-  <img src="shh-creative/media/tulamarafon-03-05.webp" alt="" width="1920" height="2330" loading="lazy" decoding="async" />
-  <img src="shh-creative/media/tulamarafon-03-06.webp" alt="" width="1920" height="2330" loading="lazy" decoding="async" />
-  <!-- 04/06 -->
-  <img src="shh-creative/media/tulamarafon-04-01.webp" alt="" width="1920" height="2210" loading="lazy" decoding="async" />
-  <img src="shh-creative/media/tulamarafon-04-02.webp" alt="" width="1920" height="2210" loading="lazy" decoding="async" />
-  <img src="shh-creative/media/tulamarafon-04-03.webp" alt="" width="1920" height="2210" loading="lazy" decoding="async" />
-  <img src="shh-creative/media/tulamarafon-04-04.webp" alt="" width="1920" height="2210" loading="lazy" decoding="async" />
-  <img src="shh-creative/media/tulamarafon-04-05.webp" alt="" width="1920" height="2210" loading="lazy" decoding="async" />
-  <img src="shh-creative/media/tulamarafon-04-06.webp" alt="" width="1920" height="2210" loading="lazy" decoding="async" />
-  <!-- 05/06 -->
-  <img src="shh-creative/media/tulamarafon-05-01.webp" alt="" width="1920" height="2210" loading="lazy" decoding="async" />
-  <img src="shh-creative/media/tulamarafon-05-02.webp" alt="" width="1920" height="2210" loading="lazy" decoding="async" />
-  <img src="shh-creative/media/tulamarafon-05-03.webp" alt="" width="1920" height="2210" loading="lazy" decoding="async" />
-  <img src="shh-creative/media/tulamarafon-05-04.webp" alt="" width="1920" height="2210" loading="lazy" decoding="async" />
-  <img src="shh-creative/media/tulamarafon-05-05.webp" alt="" width="1920" height="2210" loading="lazy" decoding="async" />
-  <img src="shh-creative/media/tulamarafon-05-06.webp" alt="" width="1920" height="2210" loading="lazy" decoding="async" />
-  <!-- 06/06 -->
-  <img src="shh-creative/media/tulamarafon-06-01.webp" alt="" width="1920" height="2416" loading="lazy" decoding="async" />
-  <img src="shh-creative/media/tulamarafon-06-02.webp" alt="" width="1920" height="2416" loading="lazy" decoding="async" />
-  <img src="shh-creative/media/tulamarafon-06-03.webp" alt="" width="1920" height="2416" loading="lazy" decoding="async" />
+<figure class="pf-marathon-ribbons">
+  <img src="assets/projects/tula-marathon/race-ribbons.webp" alt="Ленты серии забегов / Ribbons for the race series" width="1920" height="1262" loading="lazy" decoding="async" />
+</figure>
+
+<div class="pf-marathon-story">
+  <section class="pf-marathon-section">
+    <h3><span class="lang-ru">Цвет и серия забегов</span><span class="lang-en">Colour and the race series</span></h3>
+    <p class="lang-ru">У марафона сине-красная палитра, а у отдельных забегов — свои сочетания цветов и знаки. Общая линия связывает их в одну серию.</p>
+    <p class="lang-en">The marathon uses blue and red. Individual races have their own colours and marks, tied together by the same graphic line.</p>
+    <div class="pf-marathon-media">
+      <img src="assets/projects/tula-marathon/colour-and-gradient.webp" alt="Палитра, градиент и паттерн марафона / Marathon colours, gradient, and pattern" width="1440" height="1471" loading="lazy" decoding="async" />
+      <img src="assets/projects/tula-marathon/relay-identity.webp" alt="Графика весенней и осенней эстафет / Spring and autumn relay graphics" width="1440" height="1413" loading="lazy" decoding="async" />
+    </div>
+  </section>
+  <section class="pf-marathon-section">
+    <h3><span class="lang-ru">На дистанции</span><span class="lang-en">On the course</span></h3>
+    <p class="lang-ru">Графика переходит с экипировки на стартовые арки и ленты. На каждом носителе линия меняет масштаб и собирает композицию.</p>
+    <p class="lang-en">The graphics run across race shirts, starting arches, and ribbons. The line changes scale to fit each format.</p>
+    <img src="assets/projects/tula-marathon/race-kit.webp" alt="Футболки и арки забега / Race shirts and arches" width="1440" height="1563" loading="lazy" decoding="async" />
+  </section>
+</div>
+
+<div class="pf-marathon-download">
+  <a href="assets/projects/tula-marathon/tula-marathon-brandbook.pdf" download="Tula-Marathon-Brandbook.pdf">
+    <svg viewBox="0 0 12 14" aria-hidden="true"><path d="M6 1v11M1.5 7.5 6 12l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+    <span class="lang-ru">Скачать брендбук</span>
+    <span class="lang-en">Download the brand book</span>
+  </a>
+</div>
 </div>
