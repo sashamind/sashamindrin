@@ -9,8 +9,8 @@ tags:           logos
 description_ru: Концепция логотипа бренда «Волна».
 description_en: Logo concept for the Volna brand.
 
-task_ru:        Создать логотип «Волны», объединив волну и чашку в одном знаке.
-task_en:        Design a logo for Volna that combines a wave and a cup in one mark.
+task_ru:        Разработать логотип для «Волны».
+task_en:        Design a logo for Volna.
 
 # ── Клади файлы в эту папку, что нужно обновить: ──
 #   media/     — картинки и видео (залью в Supabase, ссылки пропишу сам)
