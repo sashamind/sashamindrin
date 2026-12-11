@@ -82,9 +82,10 @@
     grid-column: 1 / -1; width: min(80%, 544px); aspect-ratio: 860 / 162;
     display: grid; padding: 0;
   }
-  .pf-marathon-pattern-cycle::before {
+  .pf-marathon-pattern-cycle { --variant-image: url('assets/projects/tula-marathon/logo-process/pattern-variants.webp'); }
+  :is(.pf-marathon-pattern-cycle, .pf-marathon-winder-cycle)::before {
     content: ''; grid-area: 1 / 1;
-    background: url('assets/projects/tula-marathon/logo-process/pattern-variants.webp') no-repeat;
+    background: var(--variant-image) no-repeat;
     background-size: 100% 800%;
     background-position: 0 0;
     animation: pf-marathon-variant 16s steps(8, jump-none) infinite;
@@ -93,7 +94,7 @@
     to { background-position: 0 100%; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .pf-marathon-pattern-cycle::before { animation: none; }
+    :is(.pf-marathon-pattern-cycle, .pf-marathon-winder-cycle)::before { animation: none; }
   }
   .pf-marathon-pattern-outline, .pf-marathon-ribbon-detail {
     position: relative; left: 50%; transform: translateX(-50%);
@@ -143,6 +144,11 @@
   .pf-marathon-swatches, .pf-marathon-gradients { width: min(100%, 560px); margin-inline: auto; }
   .pf-marathon-swatches { display: flex; justify-content: space-between; margin-block: clamp(30px, 7vw, 88px); }
   .pf-marathon-colour figure:not(.pf-marathon-ribbon-detail) { margin: 0; }
+  .pf-marathon-colour figure.pf-marathon-winder-cycle {
+    --variant-image: url('assets/projects/tula-marathon/colour/winder-variants.webp');
+    width: min(60.8%, 220px); aspect-ratio: 440 / 960;
+    display: grid; margin: clamp(44px, 9vw, 108px) auto;
+  }
   .pf-marathon-colour figcaption { margin-top: 8px; font-size: 13px; line-height: 1.5; opacity: 0.72; }
   .pf-marathon-swatch { display: block; width: clamp(44px, 9vw, 88px); height: clamp(24px, 4vw, 42px); }
   .pf-marathon-swatch-blue { background: var(--marathon-blue); }
@@ -176,6 +182,71 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .pf-marathon-colour [data-fx="scroll"] { opacity: 1 !important; }
+  }
+  .pf-marathon-races {
+    margin: clamp(56px, 10vw, 128px) auto;
+    max-width: 1060px;
+  }
+  .pf-marathon-races h2 { margin: 0; font-size: clamp(18px, 2.2vw, 28px); font-weight: 400; }
+  html[lang="ru"] .pf-marathon-races .lang-en,
+  html[lang="en"] .pf-marathon-races .lang-ru { display: none; }
+  .pd-body .pf-marathon .pf-marathon-race-hint {
+    margin: clamp(32px, 6cqw, 68px) 0 10px; font-size: 13px; opacity: 0.72;
+  }
+  .pf-marathon-race-nav {
+    display: flex; gap: 8px; overflow-x: auto; padding: 4px;
+  }
+  .pf-marathon-race-nav button {
+    display: grid; justify-items: center; align-content: start; gap: 8px;
+    flex: 1 0 96px; padding: 12px 8px;
+    background: transparent; border: 0; font: inherit; font-size: 13px; cursor: pointer;
+    color: color-mix(in srgb, currentColor 70%, transparent);
+  }
+  .pf-marathon-race-nav button:hover,
+  .pf-marathon-race-nav button[aria-pressed="true"] { color: inherit; }
+  .pf-marathon-race-nav button:focus-visible { outline: 1px solid currentColor; outline-offset: -2px; }
+  .pf-marathon-race-nav img {
+    width: 52px; height: 52px; object-fit: contain;
+    transform: scale(var(--race-icon-scale, 0.85)) scale(var(--race-icon-active-scale, 1));
+    filter: grayscale(1); opacity: 0.62;
+  }
+  .pf-marathon-race-nav button:hover img { opacity: 0.84; }
+  .pf-marathon-race-nav button[aria-pressed="true"] img {
+    --race-icon-active-scale: 1.12;
+    filter: none; opacity: 1;
+  }
+  /* Match the apparent stroke weight without changing the original artwork. */
+  .pf-marathon-race-nav :is([data-race="spring"], [data-race="autumn"]) { --race-icon-scale: 1.15; }
+  .pf-marathon-race-nav [data-race="evokom"] img { translate: 6px; }
+  .pf-marathon-race-nav [data-race="night"] { --race-icon-scale: 0.76; }
+  .pf-marathon-race-nav :is([data-race="tula880"], [data-race="dedov"]) { --race-icon-scale: 0.91; }
+  @media (prefers-reduced-motion: no-preference) {
+    .pf-marathon-race-nav img { transition: filter 180ms ease, opacity 180ms ease, transform 180ms ease; }
+  }
+  .pf-marathon-race-overview {
+    display: flex; align-items: center; justify-content: center;
+    gap: clamp(24px, 7cqw, 88px); margin: clamp(28px, 6cqw, 68px) 0;
+  }
+  .pf-marathon-race-overview img { width: clamp(75px, 16cqw, 158px); aspect-ratio: 1; object-fit: contain; }
+  .pf-marathon-race-palette { display: flex; gap: 8px; }
+  .pf-marathon-race-palette span {
+    width: clamp(16px, 4cqw, 40px); aspect-ratio: 1;
+    border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  }
+  .pf-marathon-race-gallery { display: grid; gap: clamp(24px, 5cqw, 56px); }
+  .pf-marathon-race-venues { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .pf-marathon-race-gallery figure { margin: 0; min-width: 0; }
+  .pf-marathon-race-venues figure:only-child {
+    grid-column: 1 / -1; width: min(100%, 620px); justify-self: center;
+  }
+  .pf-marathon-race-gallery > figure { width: min(78%, 390px); justify-self: center; }
+  .pf-marathon-race-gallery img {
+    display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain;
+  }
+  .pf-marathon-race-gallery > figure img { aspect-ratio: 1; }
+  .pf-marathon-races img { margin: 0; }
+  @container (max-width: 460px) {
+    .pf-marathon-race-venues { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
 
@@ -373,5 +444,112 @@
   <figure class="pf-marathon-colour-ribbons pf-marathon-ribbon-detail" data-fx="scroll">
     <img src="assets/projects/tula-marathon/colour/gradient-ribbons.webp" alt="Ленты марафона с градиентным паттерном / Marathon ribbons with the gradient pattern" width="1920" height="406" loading="lazy" decoding="async" />
   </figure>
+  <figure class="pf-marathon-winder-cycle" role="img" aria-label="Восемь вариантов флагов Тульского марафона / Eight Tula Marathon flag designs"></figure>
 </section>
+<section class="pf-marathon-races" aria-labelledby="marathon-races-title">
+  <h2 id="marathon-races-title"><span class="lang-ru">Забеги</span><span class="lang-en">Races</span></h2>
+  <p class="pf-marathon-race-hint" id="marathon-race-hint"><span class="lang-ru">Выберите забег</span><span class="lang-en">Choose a race</span></p>
+  <div class="pf-marathon-race-nav" role="group" aria-labelledby="marathon-race-hint"></div>
+  <div class="pf-marathon-race-overview" aria-live="polite">
+    <img alt="" decoding="async" />
+    <div class="pf-marathon-race-palette" role="img"></div>
+  </div>
+  <div class="pf-marathon-race-gallery">
+    <div class="pf-marathon-race-venues"></div>
+    <figure><img alt="Майка / Shirt" loading="lazy" decoding="async" /></figure>
+  </div>
+</section>
+<script>
+  (() => {
+    const section = document.querySelector('.pf-marathon-races');
+    if (!section) return;
+
+    const races = [
+      { id: 'first', ru: 'Первая дорожка', en: 'First Track', colours: ['#2583b6', '#f37857', '#f2e7d8'], gates: 4, stages: 0 },
+      { id: 'spring', ru: 'Эстафета Весна', en: 'Spring Relay', colours: ['#61c78e', '#f8a03f', '#f2e7d8'], gates: 2, stages: 2 },
+      { id: 'autumn', ru: 'Эстафета Осень', en: 'Autumn Relay', colours: ['#f8a03f', '#61c78e', '#f2e7d8'], gates: 2, stages: 2 },
+      { id: 'evokom', ru: 'Эвоком', en: 'Evokom', colours: ['#e83e2c', '#237fba', '#f2e7d8'], gates: 7, stages: 7 },
+      { id: 'night', ru: 'Ночная Тула', en: 'Night Tula', colours: ['#6b68c7', '#39b3a5', '#25294e'], gates: 3, stages: 3 },
+      { id: 'tula880', ru: 'Тула 880', en: 'Tula 880', colours: ['#f3bf52', '#254576', '#aa668d'], gates: 3, stages: 3 },
+      { id: 'dedov', ru: 'Забег Дедов Морозов', en: 'Father Frost Run', colours: ['#e93f2c', '#a72121', '#f2e7d8'], gates: 1, stages: 1 },
+    ];
+    const asset = (race, file, format = 'webp') => `assets/projects/tula-marathon/races/${race.id}-${file}.${format}`;
+    const label = (ru, en) => `<span class="lang-ru">${ru}</span><span class="lang-en">${en}</span>`;
+    const nav = section.querySelector('.pf-marathon-race-nav');
+    const overview = section.querySelector('.pf-marathon-race-overview');
+    const badge = overview.querySelector('img');
+    const palette = overview.querySelector('.pf-marathon-race-palette');
+    const venues = section.querySelector('.pf-marathon-race-venues');
+    const shirt = section.querySelector('.pf-marathon-race-gallery > figure img');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const slideInterval = 1000;
+    let venuesVisible = false;
+    let timer;
+
+    nav.innerHTML = races.map(race => `<button type="button" data-race="${race.id}" aria-pressed="false">
+      <img src="${asset(race, 'icon', 'svg')}" width="52" height="52" loading="lazy" decoding="async" alt="" />
+      ${label(race.ru, race.en)}
+    </button>`).join('');
+
+    function selectRace(race) {
+      for (const button of nav.children) {
+        button.setAttribute('aria-pressed', String(button.dataset.race === race.id));
+      }
+      badge.src = asset(race, 'badge');
+      badge.alt = `${race.ru} / ${race.en}`;
+      palette.setAttribute('aria-label', `Палитра / Palette: ${race.colours.join(', ')}`);
+      palette.innerHTML = race.colours.map(colour => `<span style="background:${colour}" title="${colour}"></span>`).join('');
+
+      const layouts = [
+        { id: 'gate', ru: 'Ворота', en: 'Gates', count: race.gates },
+        { id: 'stage', ru: 'Сцена', en: 'Stage', count: race.stages },
+      ].filter(layout => layout.count > 0);
+      venues.innerHTML = layouts.map(layout => `
+        <figure data-type="${layout.id}" data-count="${layout.count}" data-frame="1">
+          <img src="${asset(race, `${layout.id}-1`)}" alt="${layout.ru} / ${layout.en}" loading="lazy" decoding="async" />
+        </figure>`).join('');
+      shirt.src = asset(race, 'shirt-1');
+      updateAutoplay();
+    }
+
+    function updateAutoplay() {
+      clearInterval(timer);
+      if (!venuesVisible || Math.max(currentRace.gates, currentRace.stages) < 2) return;
+      timer = setInterval(() => {
+        if (!section.isConnected) {
+          clearInterval(timer);
+          return;
+        }
+        if (document.hidden || reducedMotion.matches) return;
+        for (const figure of venues.children) {
+          const count = Number(figure.dataset.count);
+          if (count < 2) continue;
+          const frame = Number(figure.dataset.frame) % count + 1;
+          figure.dataset.frame = frame;
+          figure.firstElementChild.src = asset(currentRace, `${figure.dataset.type}-${frame}`);
+        }
+      }, slideInterval);
+    }
+
+    let currentRace = races[0];
+    selectRace(currentRace);
+    nav.addEventListener('click', event => {
+      const button = event.target.closest('[data-race]');
+      if (!button || button.dataset.race === currentRace.id) return;
+      currentRace = races.find(race => race.id === button.dataset.race);
+      selectRace(currentRace);
+    });
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        venuesVisible = entry.isIntersecting;
+        updateAutoplay();
+        if (!section.isConnected) observer.disconnect();
+      });
+      observer.observe(venues);
+    } else {
+      venuesVisible = true;
+      updateAutoplay();
+    }
+  })();
+</script>
 </div>
