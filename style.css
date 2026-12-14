@@ -1720,3 +1720,28 @@ html[lang="en"] .pf-tz .lang-ru { display: none !important; }
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* The SVG uses the cover's 320 × 180 coordinates, centered at y=79. */
+.card[data-id="project-23"] .card-inner .card-thumb {
+  transform: none;
+}
+.card[data-id="project-23"] .card-inner::before {
+  content: "";
+  position: absolute;
+  inset: 25.3125% 0 18.4375%;
+  background: url("assets/projects/tula-reflection-of-fire/og.jpg") center / contain no-repeat;
+  clip-path: polygon(8% 66%,8% 24%,18% 24%,18% 21%,82% 21%,82% 24%,92% 24%,92% 66%);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 1;
+  transition: opacity .3s;
+}
+.card[data-id="project-23"]:is(.hovered,:focus-visible) .card-inner::before {
+  opacity: 1;
+}
+.card[data-id="project-23"] .card-thumb {
+  transition: filter .3s, opacity .3s;
+}
+.card[data-id="project-23"]:is(.hovered,:focus-visible) .card-thumb {
+  opacity: 0;
+}
