@@ -787,14 +787,24 @@ async function renderProject(id, { updateUrl = true, replaceUrl = false } = {}) 
       overlay.innerHTML = loadingMarkup(currentLang);
       panel.appendChild(overlay);
 
+      const iframe = panel.querySelector('iframe');
+      const onCoverReady = event => {
+        if (event.origin === 'https://sashamind.github.io' &&
+            event.source === iframe.contentWindow && event.data === 'tula-cover-ready') hide();
+      };
       const hide = () => {
+        window.removeEventListener('message', onCoverReady);
+        clearTimeout(guard);
+        if (overlay.classList.contains('is-done')) return;
         overlay.classList.add('is-done');
         overlay.addEventListener('transitionend', () => overlay.remove(), { once: true });
       };
-      const guard = setTimeout(hide, 15000); // страница не ответила — не держим заглушку
+      const guard = setTimeout(hide, 15000);
 
-      const iframe = panel.querySelector('iframe');
       if (iframe) {
+        if (project.folder === 'tula-reflection-of-fire') {
+          window.addEventListener('message', onCoverReady);
+        }
         iframe.addEventListener('load', () => {
           clearTimeout(guard);
           if (!iframe.isConnected || activeProjectId !== id) return;
