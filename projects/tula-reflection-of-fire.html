@@ -1,0 +1,67 @@
+<style>
+  .pf-fire { display: grid; gap: clamp(32px, 6vw, 72px); }
+  .pf-fire :is(figure, h2, p) { margin: 0; }
+  .pf-fire :is(video, img) { display: block; width: 100%; height: auto; margin: 0; }
+  .pf-fire figcaption { margin-top: 0.6em; }
+  .pf-fire .pf-fire-section { display: grid; gap: 1.25rem; }
+  .pf-fire .pf-fire-frames {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: clamp(16px, 3vw, 36px);
+  }
+  .pf-fire .pf-fire-frames figure { min-width: 0; }
+  .pf-fire .pf-fire-facade { width: 100%; max-width: 900px; }
+</style>
+<div class="pf-fire">
+  <figure>
+    <video width="1920" height="1080" controls playsinline preload="none"
+      poster="assets/projects/tula-reflection-of-fire/og.jpg"
+      aria-label="Тула — отражение огня, тест проекции / Tula — Reflection of Fire, projection test">
+      <source src="assets/projects/tula-reflection-of-fire/hero.mp4" type="video/mp4" />
+    </video>
+    <figcaption><span class="lang-ru">Тест проекции на фасаде</span><span class="lang-en">Facade projection test</span></figcaption>
+  </figure>
+  <section class="pf-fire-section">
+    <h2><span class="lang-ru">Фасад</span><span class="lang-en">Facade</span></h2>
+    <p>
+      <span class="lang-ru">Площадка концепции — Штаб Гвардейского корпуса на Дворцовой площади в Санкт-Петербурге. Колоннада становится местом действия: в ней вспыхивает слово «Тула», над фасадом вырастает молот, по краям появляются самовары.</span>
+      <span class="lang-en">The concept uses the Guards Corps Headquarters on Palace Square in Saint Petersburg. The colonnade becomes the stage: the word “Tula” lights up between the columns, a hammer rises above the facade, and samovars appear at either end.</span>
+    </p>
+    <figure class="pf-fire-facade">
+      <img src="assets/projects/tula-reflection-of-fire/setup-frame.webp" alt="Модель фасада Штаба Гвардейского корпуса / Model of the Guards Corps Headquarters facade" width="1440" height="810" loading="lazy" decoding="async" />
+    </figure>
+  </section>
+  <section class="pf-fire-section">
+    <h2><span class="lang-ru">Путь искры</span><span class="lang-en">The spark’s journey</span></h2>
+    <p>
+      <span class="lang-ru">В раскадровке из шестнадцати сцен искра проходит через историю Левши и тульские ремёсла. В финале на фасаде проступает строка Толстого.</span>
+      <span class="lang-en">Across sixteen storyboard scenes, a spark travels through the tale of Lefty and the crafts of Tula. In the final scene, a handwritten line by Tolstoy appears on the facade.</span>
+    </p>
+    <div class="pf-fire-frames">
+      <figure>
+        <img src="assets/projects/tula-reflection-of-fire/s01.jpg" alt="Первая искра в карьере / First spark in the quarry" width="960" height="540" loading="lazy" decoding="async" />
+        <figcaption><span class="lang-ru">Первая искра</span><span class="lang-en">First spark</span></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/projects/tula-reflection-of-fire/s04.jpg" alt="Механическая блоха / Mechanical flea" width="960" height="540" loading="lazy" decoding="async" />
+        <figcaption><span class="lang-ru">Нимфозория</span><span class="lang-en">The mechanical flea</span></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/projects/tula-reflection-of-fire/s08.jpg" alt="Удар молота / Hammer strike" width="960" height="540" loading="lazy" decoding="async" />
+        <figcaption><span class="lang-ru">Удар молота</span><span class="lang-en">Hammer strike</span></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/projects/tula-reflection-of-fire/s09.jpg" alt="Слово «Тула» в колоннаде / The word Tula in the colonnade" width="960" height="540" loading="lazy" decoding="async" />
+        <figcaption><span class="lang-ru">Слово «Тула»</span><span class="lang-en">The word “Tula”</span></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/projects/tula-reflection-of-fire/s10.jpg" alt="Тульский самовар / Tula samovar" width="960" height="540" loading="lazy" decoding="async" />
+        <figcaption><span class="lang-ru">Самовар</span><span class="lang-en">Samovar</span></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/projects/tula-reflection-of-fire/s16.jpg" alt="Финальная сцена со строкой Толстого / Closing scene with a line by Tolstoy" width="960" height="540" loading="lazy" decoding="async" />
+        <figcaption><span class="lang-ru">«Мой адрес всегда: Тула»</span><span class="lang-en">“My address is always Tula”</span></figcaption>
+      </figure>
+    </div>
+  </section>
+</div>
