@@ -1722,8 +1722,12 @@ html[lang="en"] .pf-tz .lang-ru { display: none !important; }
 }
 
 /* The SVG uses the cover's 320 × 180 coordinates, centered at y=79. */
-.card[data-id="project-23"] .card-inner .card-thumb {
-  transform: none;
+.card[data-id="project-23"] {
+  --facade-scale: 1;
+  --facade-hover: .85;
+}
+@media (max-width: 768px) {
+  .card[data-id="project-23"] { --facade-scale: 1.3; --facade-hover: 1.105; }
 }
 .card[data-id="project-23"] .card-inner::before {
   content: "";
@@ -1734,14 +1738,18 @@ html[lang="en"] .pf-tz .lang-ru { display: none !important; }
   pointer-events: none;
   opacity: 0;
   z-index: 1;
-  transition: opacity .3s;
+  transform-origin: 50% 43.8889%;
+  transform: translateZ(0) scale(var(--facade-scale));
+  transition: opacity .3s, transform .3s;
 }
 .card[data-id="project-23"]:is(.hovered,:focus-visible) .card-inner::before {
   opacity: 1;
+  transform: translateZ(0) scale(var(--facade-hover));
 }
 .card[data-id="project-23"] .card-thumb {
-  transition: filter .3s, opacity .3s;
+  transition: filter .3s, opacity .3s, transform .3s;
 }
 .card[data-id="project-23"]:is(.hovered,:focus-visible) .card-thumb {
   opacity: 0;
+  transform: translateZ(0) scale(var(--facade-hover));
 }

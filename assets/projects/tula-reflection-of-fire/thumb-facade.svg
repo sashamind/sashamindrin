@@ -1,7 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -81 320 320" fill="none" stroke="#e1bf87" stroke-width="4" stroke-linejoin="round">
-  <path d="M27 118V44h31v-5h203v5h31v74H27Z"/>
-  <path d="M25 49h270M58 52h203M61 49v30m197-30v30M27 79h78v39m110 0V79h77M61 79v39m197-39v39"/>
-  <path d="M74 118V87h19v31m133 0V87h19v31M34 88v9m12-9v9m227-9v9m12-9v9"/>
-  <path d="M110 82l20 3h59l20-3-18 15-16 4 6 16h-43l6-16-16-4Z"/>
-  <path d="M151 65l9-4 5 15-9 3Z M163 68l38-12"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -81 320 320" fill="none" stroke="#e1bf87" stroke-width="2" stroke-linejoin="round">
+  <defs>
+    <g id="bay">
+      <path d="M-2 54h4M0 54v28M5 61h6M4 67h8M5 70h6v9H5z" stroke-width="1.6"/>
+    </g>
+    <path id="windows" d="M-2 90h4v5h-4zM-2 102h4v6h-4z" stroke-width="1.5"/>
+    <g id="wing">
+      <path d="M58 39l-29 4v4m-2 5h31m0-5v70M34 57h5v6h-5zM45 57h5v6h-5zM34 70h5v9h-5zM45 70h5v9h-5z" stroke-width="1.6"/>
+      <use href="#windows" x="36"/><use href="#windows" x="48"/>
+      <path d="M68 87h22m-18 30V91h14v26m-14-17h14m-7 0v17"/>
+    </g>
+  </defs>
+  <path d="M27 117V47h31v-8h204v8h31v70ZM25 47h270M56 45h208M58 52h204M26 85h268"/>
+  <use href="#wing"/><use href="#wing" transform="translate(320 0) scale(-1 1)"/>
+  <use href="#bay" x="72"/><use href="#bay" x="88"/><use href="#bay" x="104"/>
+  <use href="#bay" x="120"/><use href="#bay" x="136"/><use href="#bay" x="152"/>
+  <use href="#bay" x="168"/><use href="#bay" x="184"/><use href="#bay" x="200"/>
+  <use href="#bay" x="216"/><use href="#bay" x="232"/>
+  <path d="M246 54h4m-2 0v28" stroke-width="1.6"/>
+  <use href="#windows" x="112"/><use href="#windows" x="128"/><use href="#windows" x="144"/>
+  <use href="#windows" x="160"/><use href="#windows" x="176"/><use href="#windows" x="192"/>
+  <use href="#windows" x="208"/>
 </svg>
