@@ -1,0 +1,230 @@
+<style>
+  @font-face {
+    font-family: "Unbounded";
+    src: url("assets/projects/zerno/unbounded-latin.woff2") format("woff2");
+    font-weight: 200 500;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Unbounded";
+    src: url("assets/projects/zerno/unbounded-cyrillic.woff2") format("woff2");
+    font-weight: 200 500;
+    font-display: swap;
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  }
+  .zerno-case {
+    font-family: "Unbounded", "Inter", sans-serif;
+    font-weight: 225;
+    font-size: clamp(13px, 1.25vw, 16px);
+    display: grid;
+    gap: clamp(52px, 8vw, 100px);
+    padding-bottom: clamp(48px, 8vw, 96px);
+  }
+  .zerno-case figure { margin: 0; min-width: 0; }
+  .zerno-case img, .zerno-case video { display: block; width: 100%; }
+  .zerno-hero { position: relative; width: 70%; justify-self: center; overflow: hidden; background: #0a0a0a; }
+  .zerno-hero img { aspect-ratio: 1398 / 889; object-fit: cover; mix-blend-mode: screen; }
+  .zerno-overview { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 5vw, 64px); align-items: start; }
+  .zerno-case h2 { font-size: clamp(21px, 2.7vw, 32px); font-weight: 400; font-style: oblique; line-height: 1.15; margin: 0 0 18px; }
+  .zerno-case :is(p, figcaption, .zerno-cycle li, .zerno-pdf),
+  .project-detail:has(.zerno-case) :is(.pd-desc, .pd-meta-val) {
+    color: color-mix(in srgb, var(--fg) 72%, var(--bg));
+  }
+  .project-detail:has(.zerno-case) :is(.pd-desc, .pd-meta-val) { font-weight: 300; }
+  .zerno-case p, .zerno-case figcaption { max-width: 55ch; line-height: 1.6; }
+  .zerno-case p { margin: 0 0 14px; }
+  .zerno-case figcaption { margin-top: 10px; font-size: .88rem; }
+  .zerno-diagram { position: relative; aspect-ratio: 1 / 1; width: 100%; max-width: 520px; justify-self: center; }
+  .zerno-diagram svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .zerno-cycle { list-style: none; padding: 0; margin: 0; }
+  .zerno-cycle li {
+    position: absolute; left: var(--node-x); top: var(--node-y);
+    width: 46%; transform: translate(-50%, calc(-1 * var(--node-radius)));
+    display: grid; justify-items: center; gap: .55em; text-align: center;
+    font-size: clamp(10px, 1vw, 13px); line-height: 1.25;
+  }
+  .zerno-cycle { --node-radius: clamp(12px, 1.35vw, 17px); }
+  .zerno-cycle b {
+    display: grid; place-items: center;
+    width: calc(2 * var(--node-radius)); height: calc(2 * var(--node-radius));
+    border-radius: 50%; background: var(--fg); color: var(--bg);
+    font-size: .8em; font-weight: 400; font-variant-numeric: tabular-nums;
+  }
+  .zerno-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .zerno-comparison { margin-bottom: clamp(24px, 5vw, 56px); }
+  .zerno-grid img { aspect-ratio: 1450 / 885; object-fit: contain; }
+  .zerno-comparison img { aspect-ratio: 4 / 3; }
+  .zerno-grid figure { background: #0a0a0a; }
+  .zerno-grid figcaption { background: var(--bg); padding-top: 10px; margin-top: 0; }
+  body.dark .zerno-hero, body.dark .zerno-grid figure, body.dark .zerno-player { background: var(--bg); }
+  body.dark .zerno-grid img, body.dark .zerno-player video { mix-blend-mode: screen; }
+  .zerno-player { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; background: #0a0a0a; }
+  .zerno-player video { height: 100%; object-fit: contain; position: absolute; inset: 0; }
+  .zerno-player button, .zerno-player [role="status"] { position: relative; background: #0a0a0ae8; color: #eee; padding: 10px 16px; }
+  .zerno-player button { border: 1px solid #b7daba; font: inherit; cursor: pointer; }
+  .zerno-player button.zerno-icon-play {
+    width: 56px; height: 56px; border-radius: 50%; padding: 0;
+  }
+  .zerno-icon-play svg { width: 21px; height: 21px; vertical-align: middle; }
+  .zerno-player button:is(:hover, :focus-visible) { background: #b7daba; color: #0a0a0a; }
+  .zerno-player [role="status"] { position: absolute; bottom: 8%; pointer-events: none; }
+  .zerno-player [role="status"]:empty { display: none; }
+  .zerno-pdf { justify-self: start; color: inherit; text-underline-offset: .3em; }
+  @media (max-width: 650px) {
+    .zerno-overview, .zerno-grid { grid-template-columns: 1fr; }
+  }
+</style>
+<article class="zerno-case">
+  <figure class="zerno-hero">
+    <img src="assets/projects/zerno/cover.webp?v=2" alt="Проекция светящихся листьев на фасаде театра / Glowing leaves projected on the theatre façade" fetchpriority="high">
+  </figure>
+
+  <section class="zerno-overview">
+    <div>
+      <h2><span class="lang-ru">Жизненный цикл</span><span class="lang-en">A life cycle</span></h2>
+      <p class="lang-ru">«Зерно» сопоставляет жизненный цикл растения с эволюцией технологии. Из зерна появляется росток, он вырастает в дерево, а после листопада и цифрового распада цикл начинается снова.</p>
+      <p class="lang-en">Zerno draws a parallel between the life cycle of a plant and the evolution of technology. A seed sprouts and grows into a tree. After its leaves fall and it digitally disintegrates, the cycle begins again.</p>
+      <p class="lang-ru">Визуальный ряд соединяет нейросетевые генерации, морфинг и генеративную графику. В звуке электронная музыка сочетается с женским вокалом.</p>
+      <p class="lang-en">The visuals combine AI-generated imagery, morphing and generative graphics. The soundtrack pairs electronic music with a female vocal.</p>
+    </div>
+    <figure class="zerno-diagram">
+      <svg viewBox="0 0 500 500" aria-hidden="true" focusable="false">
+        <defs>
+          <marker id="zerno-cycle-arrow" viewBox="0 0 8 8" refX="7" refY="4"
+                  markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse">
+            <path d="M1 1L7 4L1 7" fill="none" stroke="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" marker-end="url(#zerno-cycle-arrow)">
+          <path d="M110 67Q110 24 154 24H346Q390 24 390 67"/>
+          <path d="M390 158V228"/>
+          <path d="M390 323V393"/>
+          <path d="M390 473Q390 498 346 498H154Q110 498 110 473"/>
+          <path d="M110 393V323"/>
+          <path d="M110 228V158"/>
+        </g>
+      </svg>
+      <ol class="zerno-cycle" aria-label="Цикл проекта / Project cycle">
+        <li style="--node-x:22%;--node-y:18%"><b>1–7</b><span><span class="lang-ru">Зерно / идея / зачатие</span><span class="lang-en">Seed / idea / conception</span></span></li>
+        <li style="--node-x:78%;--node-y:18%"><b>2</b><span><span class="lang-ru">Росток / рождение</span><span class="lang-en">Sprout / birth</span></span></li>
+        <li style="--node-x:78%;--node-y:51%"><b>3</b><span><span class="lang-ru">Развитие / разрастание</span><span class="lang-en">Development / growth</span></span></li>
+        <li style="--node-x:78%;--node-y:84%"><b>4</b><span><span class="lang-ru">Дерево / расцвет</span><span class="lang-en">Tree / bloom</span></span></li>
+        <li style="--node-x:22%;--node-y:84%"><b>5</b><span><span class="lang-ru">Листопад / старение</span><span class="lang-en">Falling leaves / aging</span></span></li>
+        <li style="--node-x:22%;--node-y:51%"><b>6</b><span><span class="lang-ru">Распад / смерть</span><span class="lang-en">Disintegration / death</span></span></li>
+      </ol>
+    </figure>
+  </section>
+
+  <section>
+    <h2><span class="lang-ru">Эскизы на фасаде</span><span class="lang-en">Façade studies</span></h2>
+    <div class="zerno-grid zerno-comparison">
+      <figure><img src="assets/projects/zerno/base-facade.webp?v=2" alt="" loading="lazy" decoding="async">
+        <figcaption><span class="lang-ru">Фасад без проекции</span><span class="lang-en">Façade without projection</span></figcaption>
+      </figure>
+      <figure><img src="assets/projects/zerno/facade-leaves.webp" alt="" loading="lazy" decoding="async">
+        <figcaption><span class="lang-ru">Фасад с проекцией</span><span class="lang-en">Façade with projection</span></figcaption>
+      </figure>
+    </div>
+    <div class="zerno-grid">
+      <figure><img src="assets/projects/zerno/concept-frame-1.webp" alt="Зерно / Seed" loading="lazy" decoding="async"></figure>
+      <figure><img src="assets/projects/zerno/concept-frame-2.webp" alt="Росток / Sprout" loading="lazy" decoding="async"></figure>
+      <figure><img src="assets/projects/zerno/concept-frame-3.webp" alt="Дерево / Tree" loading="lazy" decoding="async"></figure>
+      <figure><img src="assets/projects/zerno/concept-frame-4.webp" alt="Светящиеся листья / Glowing leaves" loading="lazy" decoding="async"></figure>
+      <figure><img src="assets/projects/zerno/concept-frame-5.webp" alt="Разрастание / Overgrowth" loading="lazy" decoding="async"></figure>
+      <figure><img src="assets/projects/zerno/concept-frame-6.webp" alt="Распад / Disintegration" loading="lazy" decoding="async"></figure>
+      <figure><img src="assets/projects/zerno/concept-frame-7.webp" alt="Один лист / A single leaf" loading="lazy" decoding="async"></figure>
+      <figure><img src="assets/projects/zerno/concept-frame-8.webp" alt="Возвращение зерна / Return of the seed" loading="lazy" decoding="async"></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="zerno-player">
+      <video muted loop playsinline data-autoplay preload="none" poster="assets/projects/zerno/film.webp" data-src="assets/projects/zerno/film.mp4" aria-label="Зерно — фильм / Zerno — final film"></video>
+      <button type="button"><span class="lang-ru">Смотреть фильм</span><span class="lang-en">Play film</span> · 2:15</button>
+      <span role="status"></span>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="lang-ru">Съёмка показа</span><span class="lang-en">Live screening</span></h2>
+    <p class="lang-ru">Проекция на фасаде Пермского театра оперы и балета на фестивале «Просвет» 2025.</p>
+    <p class="lang-en">The projection on the Perm Opera and Ballet Theatre during the 2025 Prosvet festival.</p>
+    <div class="zerno-player">
+      <video playsinline preload="none" poster="assets/projects/zerno/screening.webp" data-src="assets/projects/zerno/screening.mp4" aria-label="Зерно — съёмка показа / Zerno — live screening"></video>
+      <button type="button" class="zerno-icon-play">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4v16l13-8Z"/></svg>
+        <span class="sr-only lang-ru">Воспроизвести съёмку, 2 минуты 25 секунд</span>
+        <span class="sr-only lang-en">Play recording, 2 minutes 25 seconds</span>
+      </button>
+      <span role="status"></span>
+    </div>
+  </section>
+
+  <a class="zerno-pdf" href="assets/projects/zerno/concept.pdf" download>
+    <span class="lang-ru">Скачать презентацию концепта (PDF)</span>
+    <span class="lang-en">Download the concept presentation (PDF)</span>
+  </a>
+</article>
+
+<script>
+  const players = document.querySelectorAll('.zerno-player');
+  for (const player of players) {
+    const video = player.querySelector('video');
+    const button = player.querySelector('button');
+    const status = player.querySelector('[role="status"]');
+    const showStatus = (ru, en) => {
+      status.textContent = document.documentElement.lang === 'ru' ? ru : en;
+    };
+
+    const showError = () => {
+      video.controls = false;
+      button.hidden = false;
+      showStatus('Не удалось загрузить видео', 'Unable to load video');
+    };
+
+    function startPlayback(automatic = false) {
+      button.hidden = true;
+      video.controls = true;
+      showStatus('Загрузка…', 'Loading…');
+      if (!video.hasAttribute('src') || video.error) video.src = video.dataset.src;
+      video.play().catch(error => {
+        if (error.name === 'AbortError') return;
+        if (error.name === 'NotAllowedError') {
+          if (automatic) {
+            video.controls = false;
+            button.hidden = false;
+          }
+          status.textContent = '';
+          return;
+        }
+        showError();
+      });
+      if (!automatic) video.focus();
+    }
+    button.addEventListener('click', () => startPlayback());
+    if (video.hasAttribute('data-autoplay') &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!player.isConnected || video.hasAttribute('src')) {
+          observer.disconnect();
+        } else if (entry.isIntersecting) {
+          observer.disconnect();
+          startPlayback(true);
+        }
+      }, { threshold: .35 });
+      observer.observe(player);
+    }
+    video.addEventListener('playing', () => { status.textContent = ''; });
+    video.addEventListener('pause', () => { status.textContent = ''; });
+    video.addEventListener('waiting', () => {
+      if (!video.paused) showStatus('Загрузка…', 'Loading…');
+    });
+    video.addEventListener('error', showError);
+    video.addEventListener('play', () => {
+      for (const other of players) {
+        if (other !== player) other.querySelector('video').pause();
+      }
+    });
+  }
+</script>

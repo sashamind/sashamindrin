@@ -1754,3 +1754,35 @@ html[lang="en"] .pf-tz .lang-ru { display: none !important; }
   opacity: 0;
   transform: translateZ(0) scale(var(--facade-hover));
 }
+
+.card[data-id="project-24"] {
+  --zerno-scale: .80;
+  --zerno-hover-scale: .76;
+}
+@media (max-width: 768px) {
+  .card[data-id="project-24"] {
+    --zerno-scale: .84;
+    --zerno-hover-scale: .798;
+  }
+}
+.card[data-id="project-24"] .card-thumb,
+.card[data-id="project-24"] .card-inner::before {
+  transform: translateZ(0) scale(var(--zerno-scale));
+  transition: opacity .3s, transform .3s;
+}
+.card[data-id="project-24"] .card-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("assets/projects/zerno/thumb-film.webp") center / contain no-repeat;
+  clip-path: polygon(10% 71.5%,12.75% 42.25%,11.5% 40.5%,31% 40.5%,31% 38.25%,29.25% 35%,50% 28.75%,70.5% 35%,68.75% 38.25%,68.75% 40.5%,88.75% 40.5%,87.25% 42.25%,90% 71.5%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.card[data-id="project-24"]:is(.hovered,:focus-visible) .card-thumb,
+.card[data-id="project-24"]:is(.hovered,:focus-visible) .card-inner::before {
+  transform: translateZ(0) scale(var(--zerno-hover-scale));
+}
+.card[data-id="project-24"]:is(.hovered,:focus-visible) .card-thumb { opacity: 0; }
+.card[data-id="project-24"]:is(.hovered,:focus-visible) .card-inner::before { opacity: 1; }
