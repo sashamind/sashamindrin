@@ -1727,7 +1727,7 @@ html[lang="en"] .pf-tz .lang-ru { display: none !important; }
   --facade-hover: .874;
 }
 @media (max-width: 768px) {
-  .card[data-id="project-23"] { --facade-scale: 1.196; --facade-hover: 1.1362; }
+  .card[data-id="project-23"] { --facade-scale: .96; --facade-hover: .912; }
 }
 .card[data-id="project-23"] .card-inner::before {
   content: "";
